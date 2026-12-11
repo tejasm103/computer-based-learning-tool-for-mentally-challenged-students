@@ -1,0 +1,321 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Counting Game | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/math_counting_game.css' %}">
+
+    <script defer
+            src="{% static 'js/math_counting_game.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="{% url 'curriculum:subject_detail' subject.slug %}"
+       class="brand">
+
+        MindVerse
+
+        <span>Mathematics Learning Lab</span>
+
+    </a>
+
+    <div class="toolbar">
+
+        <button id="calmButton"
+                type="button"
+                aria-pressed="false">
+
+            Calm Mode
+
+        </button>
+
+        <a class="button"
+           href="{% url 'curriculum:subject_detail' subject.slug %}">
+
+            Back to Mathematics
+
+        </a>
+
+    </div>
+
+</header>
+
+<main class="game-room">
+
+    <section class="hero">
+
+        <span class="eyebrow">
+
+            INTERACTIVE MATHEMATICS
+
+        </span>
+
+        <h1>Apple Counting Adventure</h1>
+
+        <p>
+
+            Look at the apples.
+            Touch each apple and learn to count.
+
+        </p>
+
+    </section>
+
+    <section class="settings-panel">
+
+        <div>
+
+            <label for="language">
+
+                Learning Language
+
+            </label>
+
+            <select id="language">
+
+                <option value="en-IN">
+                    English
+                </option>
+
+                <option value="kn-IN">
+                    ಕನ್ನಡ
+                </option>
+
+                <option value="hi-IN">
+                    हिन्दी
+                </option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label for="difficulty">
+
+                Difficulty
+
+            </label>
+
+            <select id="difficulty">
+
+                <option value="foundation">
+                    Foundation: 1–5
+                </option>
+
+                <option value="basic">
+                    Basic: 1–10
+                </option>
+
+                <option value="intermediate">
+                    Intermediate: 11–20
+                </option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label for="voiceSpeed">
+
+                Voice Speed
+
+            </label>
+
+            <select id="voiceSpeed">
+
+                <option value="0.65">
+                    Very Slow
+                </option>
+
+                <option value="0.85" selected>
+                    Slow
+                </option>
+
+                <option value="1">
+                    Normal
+                </option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <article class="stat-card">
+
+            <span>Question</span>
+
+            <strong id="roundNumber">1</strong>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span>Completed</span>
+
+            <strong id="completedCount">0</strong>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span>Stars</span>
+
+            <strong id="starCount">0</strong>
+
+        </article>
+
+    </section>
+
+    <section class="game-panel"
+             id="gamePanel"
+             data-apple="{% static 'assets/images/lessons/mathematics/apple.jpg' %}">
+
+        <div class="question-header">
+
+            <h2 id="questionText">
+
+                Count the apples
+
+            </h2>
+
+            <p id="instructionText">
+
+                Touch each apple to count it.
+
+            </p>
+
+            <div class="voice-controls">
+
+                <button id="listenButton"
+                        type="button">
+
+                    🔊 Listen
+
+                </button>
+
+                <button id="stopVoice"
+                        type="button">
+
+                    Stop Voice
+
+                </button>
+
+            </div>
+
+            <p id="voiceStatus"
+               role="status"></p>
+
+        </div>
+
+        <div id="appleGrid"
+             class="apple-grid"
+             aria-label="Apples to count">
+
+        </div>
+
+        <div class="count-display">
+
+            <span id="countLabel">
+
+                Apples counted
+
+            </span>
+
+            <strong id="currentCount">
+
+                0
+
+            </strong>
+
+        </div>
+
+        <progress id="countProgress"
+                  value="0"
+                  max="5"
+                  aria-label="Counting progress">
+
+        </progress>
+
+        <div class="answer-section">
+
+            <h3 id="answerQuestion">
+
+                How many apples are there?
+
+            </h3>
+
+            <div id="answerOptions"
+                 class="answer-options">
+
+            </div>
+
+        </div>
+
+        <p id="feedback"
+           class="feedback"
+           role="status"
+           aria-live="polite">
+
+        </p>
+
+        <div class="game-actions">
+
+            <button id="hintButton"
+                    type="button">
+
+                💡 Hint
+
+            </button>
+
+            <button id="resetButton"
+                    type="button">
+
+                Try Again
+
+            </button>
+
+            <button id="nextButton"
+                    class="primary"
+                    type="button"
+                    disabled>
+
+                Next Question →
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    MindVerse · Learn at your own pace
+
+</footer>
+
+</body>
+
+</html>

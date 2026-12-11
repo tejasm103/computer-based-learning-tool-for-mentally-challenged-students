@@ -1,0 +1,321 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MindVerse | Game Adventure Lab</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/game_library.css' %}?v=2">
+
+    <script defer
+            src="{% static 'js/game_library.js' %}?v=2">
+    </script>
+
+</head>
+
+<body>
+
+<!-- ==============================
+     HEADER
+================================ -->
+
+<header class="topbar">
+
+    <a href="/dashboard/" class="brand">
+
+        <span class="logo">M</span>
+
+        <span>
+            MindVerse
+            <small>Inclusive Learning Lab</small>
+        </span>
+
+    </a>
+
+    <nav>
+
+        <a href="/student-dashboard/">
+            Dashboard
+        </a>
+
+        <a href="/dashboard/">
+            Bookshelf
+        </a>
+
+        <button id="calmToggle"
+                type="button"
+                aria-pressed="false">
+
+            🌿 Calm Mode
+
+        </button>
+
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <!-- ==============================
+         HERO SECTION
+    ================================ -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                PLAY · LEARN · DISCOVER
+            </span>
+
+            <h1>Game Adventure Lab</h1>
+
+            <p>
+                Explore educational games and practise
+                useful skills at your own pace.
+            </p>
+
+            <a class="primary-button"
+               href="#games">
+
+                Explore Games ↓
+
+            </a>
+
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+
+            <div class="clay-object object-one">
+                🎨
+            </div>
+
+            <div class="clay-object object-two">
+                🎮
+            </div>
+
+            <div class="clay-object object-three">
+                🧩
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         GAME STATISTICS
+    ================================ -->
+
+    <section class="stats">
+
+        <article class="stat">
+
+            <span>🎮</span>
+
+            <strong>{{ game_count }}</strong>
+
+            <p>Educational Games</p>
+
+        </article>
+
+        <article class="stat">
+
+            <span>🎯</span>
+
+            <strong>3 Levels</strong>
+
+            <p>Easy · Medium · Hard</p>
+
+        </article>
+
+        <article class="stat">
+
+            <span>⭐</span>
+
+            <strong>Earn XP</strong>
+
+            <p>Learn at your own pace</p>
+
+        </article>
+
+    </section>
+
+
+    <!-- ==============================
+         GAME LIBRARY
+    ================================ -->
+
+    <section id="games">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                INTERACTIVE LEARNING
+            </span>
+
+            <h2>Choose Your Game</h2>
+
+            <p>
+                Discover something new with every activity.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <label for="gameSearch">
+            Search games
+        </label>
+
+        <input type="search"
+               id="gameSearch"
+               placeholder="Search for a game..."
+               autocomplete="off">
+
+        <p id="searchStatus"
+           aria-live="polite">
+
+            {{ game_count }} games
+
+        </p>
+
+
+        <!-- GAME CARDS -->
+
+        <div class="game-grid">
+
+            {% for game in games %}
+
+            <article class="game-card"
+                     data-name="{{ game.title|lower }}">
+
+                <!-- GAME PHOTOGRAPH -->
+
+                <div class="game-art">
+
+                    <img
+                        class="game-cover"
+                        src="{% static game.image %}"
+                        alt="{{ game.title }}"
+                        loading="lazy"
+                    >
+
+                    <span class="game-fallback"
+                          aria-hidden="true"
+                          hidden>
+
+                        {{ game.icon }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- GAME INFORMATION -->
+
+                <div class="game-content">
+
+                    <small>
+                        EDUCATIONAL GAME
+                    </small>
+
+                    <h3>
+                        {{ game.title }}
+                    </h3>
+
+                    <p>
+                        {{ game.description }}
+                    </p>
+
+
+                    <!-- DIFFICULTY LEVELS -->
+
+                    <div style="
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 6px;
+                        margin: 12px 0;
+                    ">
+
+                        <span style="
+                            background: #BDEBD0;
+                            color: #24543D;
+                            padding: 5px 10px;
+                            border-radius: 10px;
+                            font-size: 12px;
+                        ">
+                            Easy
+                        </span>
+
+                        <span style="
+                            background: #FFE69A;
+                            color: #654900;
+                            padding: 5px 10px;
+                            border-radius: 10px;
+                            font-size: 12px;
+                        ">
+                            Medium
+                        </span>
+
+                        <span style="
+                            background: #FFA2B6;
+                            color: #76253C;
+                            padding: 5px 10px;
+                            border-radius: 10px;
+                            font-size: 12px;
+                        ">
+                            Hard
+                        </span>
+
+                    </div>
+
+
+                    <!-- WORKING PLAY BUTTON -->
+
+                    <a class="primary-button"
+                       href="{% url 'curriculum:play_game' game.slug %}">
+
+                        ▶ Play Now
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <p>
+                No games are available.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        MindVerse · Inclusive Learning Lab
+
+    </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,548 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ subject.name }} Learning Lab | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/subject_detail.css' %}">
+
+    <script defer
+            src="{% static 'js/subject_detail.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="/dashboard/">
+
+            <span class="brand-logo">M</span>
+
+            <span>MindVerse</span>
+
+        </a>
+
+        <p class="sidebar-label">
+            LEARNING SPACE
+        </p>
+
+        <nav aria-label="Learning navigation">
+
+            <a href="/dashboard/">
+                🏠 Bookshelf
+            </a>
+
+            <a href="{% url 'curriculum:subjects' %}">
+                📚 All Subjects
+            </a>
+
+            <a href="#overview"
+               class="active">
+                🏫 Overview
+            </a>
+
+            <a href="#learningModes">
+                🌍 Learning Experiences
+            </a>
+
+            <a href="#chapters">
+                📖 Learning Chapters
+            </a>
+
+            <a href="#progress">
+                📊 My Progress
+            </a>
+
+            <button type="button"
+                    id="sidebarCalm">
+                🌿 Calm Mode
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <p>Learn at your own pace.</p>
+
+            <strong>
+                {{ request.user.username }}
+            </strong>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+         {% if subject.slug == "mathematics" %}
+
+<a href="{% url 'curriculum:math_counting_game' %}"
+   style="
+       display: block;
+       padding: 24px;
+       margin: 20px 0;
+       background: #BDEBD0;
+       color: #302A4D;
+       border-radius: 24px;
+       text-decoration: none;
+       box-shadow: 5px 8px 20px #302A4D15;
+   ">
+
+    <h2>🍎 Apple Counting Adventure</h2>
+
+    <p>
+        Learn counting with real apples,
+        voice instructions and interactive activities.
+    </p>
+
+    <strong>Play Counting Game →</strong>
+
+</a>
+{% if subject.slug == "mathematics" %}
+
+<a href="{% url 'curriculum:math_arithmetic_game' %}"
+   style="
+       display: block;
+       background: #C9B8FF;
+       padding: 25px;
+       border-radius: 24px;
+       margin: 20px 0;
+       color: #302A4D;
+       text-decoration: none;
+       box-shadow: 5px 8px 20px #302A4D15;
+   ">
+
+    <h2>➕ Arithmetic Adventure</h2>
+
+    <p>
+        Learn addition and subtraction
+        using real apple photographs.
+    </p>
+
+    <strong>Play Mathematics Games →</strong>
+
+</a>
+
+{% endif %}
+{% endif %}
+
+        <header class="topbar">
+
+            <button type="button"
+                    id="menuToggle"
+                    aria-label="Toggle sidebar"
+                    aria-controls="sidebar"
+                    aria-expanded="true">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+
+                <a href="{% url 'curriculum:subjects' %}">
+                    Subjects
+                </a>
+
+                <span>/</span>
+
+                <strong>{{ subject.name }}</strong>
+
+            </div>
+
+            <button type="button"
+                    id="calmToggle"
+                    aria-pressed="false">
+                🌿 Calm Mode
+            </button>
+
+        </header>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="overview">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    YOUR LEARNING SPACE
+                </span>
+
+                <h1>
+                    {{ subject.name }}<br>
+                    Learning Lab
+                </h1>
+
+                <p id="subjectDescription">
+                    {{ subject.description }}
+                </p>
+
+                <p>
+                    Explore, listen, learn and practise
+                    at your own pace.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a class="primary-button"
+                       href="#chapters">
+
+                        Explore Lessons →
+
+                    </a>
+
+                    <button class="secondary-button"
+                            type="button"
+                            id="listenButton">
+
+                        🔊 Listen
+
+                    </button>
+
+                </div>
+
+                <p id="voiceStatus"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+            </div>
+
+            <div class="hero-art">
+
+                {% if subject.image %}
+
+                    <img src="{% static subject.image %}"
+                         alt="{{ subject.name }} learning illustration">
+
+                {% else %}
+
+                    <span class="hero-icon"
+                          aria-hidden="true">
+
+                        {{ subject.icon }}
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid"
+                 aria-label="Subject statistics">
+
+            <article class="stat-card lavender">
+
+                <span aria-hidden="true">📚</span>
+
+                <strong>{{ chapter_count }}</strong>
+
+                <p>Chapters</p>
+
+            </article>
+
+            <article class="stat-card blue">
+
+                <span aria-hidden="true">📖</span>
+
+                <strong>{{ lesson_count }}</strong>
+
+                <p>Lessons</p>
+
+            </article>
+
+            <article class="stat-card peach">
+
+                <span aria-hidden="true">🎬</span>
+
+                <strong>{{ video_count }}</strong>
+
+                <p>Videos</p>
+
+            </article>
+
+            <article class="stat-card green">
+
+                <span aria-hidden="true">🎮</span>
+
+                <strong>{{ activity_count }}</strong>
+
+                <p>Activities</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- LEARNING EXPERIENCES -->
+
+
+        <!-- LEARNING CHAPTERS -->
+
+        <section class="learning-section"
+                 id="chapters">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    YOUR LEARNING LIBRARY
+                </span>
+
+                <h2>Learning Chapters</h2>
+
+                <p>
+                    Select a chapter and begin learning.
+                </p>
+
+            </div>
+
+
+            <!-- CHAPTER SEARCH AND FILTER -->
+
+            <div class="chapter-filters">
+
+                <label for="chapterSearch">
+
+                    Search Chapters
+
+                    <input type="search"
+                           id="chapterSearch"
+                           placeholder="Find a chapter...">
+
+                </label>
+
+                <label for="levelFilter">
+
+                    Learning Level
+
+                    <select id="levelFilter">
+
+                        <option value="all">
+                            All Levels
+                        </option>
+
+                        {% for level in levels %}
+
+                        <option value="{{ level.id }}">
+
+                            {{ level.name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </label>
+
+            </div>
+
+            <p id="chapterCount"
+               role="status"
+               aria-live="polite">
+
+                {{ chapter_count }} chapters available
+
+            </p>
+
+
+            <!-- CHAPTER CARDS -->
+
+            <div class="chapter-grid"
+                 id="chapterGrid">
+
+                {% for chapter in chapters %}
+
+                <article class="chapter-card"
+                         data-title="{{ chapter.title|lower }}"
+                         data-name="{{ chapter.title|lower }}"
+                         data-level="{{ chapter.level.id }}">
+
+                    <div class="chapter-icon">
+
+                        {% if chapter.image %}
+
+                        <img src="{% static chapter.image %}"
+                             alt=""
+                             loading="lazy">
+
+                        {% else %}
+
+                        <span aria-hidden="true">
+
+                            {{ chapter.icon }}
+
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <span class="level-label">
+
+                        {{ chapter.level.name }}
+
+                    </span>
+
+                    <h3>{{ chapter.title }}</h3>
+
+                    <p>{{ chapter.description }}</p>
+
+                    <strong>
+
+                        {{ chapter.lesson_count }} lessons
+
+                    </strong>
+
+
+                    <!-- WORKING CHAPTER BUTTON -->
+
+                    <a class="primary-button chapter-open-button"
+                       href="{% url 'curriculum:chapter_detail' subject.slug chapter.slug %}">
+
+                        Open Chapter →
+
+                    </a>
+
+                </article>
+
+                {% empty %}
+
+                <div class="empty-state">
+
+                    <span aria-hidden="true">📚</span>
+
+                    <h3>Lessons are coming soon</h3>
+
+                    <p>
+                        Learning content for
+                        {{ subject.name }}
+                        has not been published yet.
+                    </p>
+
+                    <a class="primary-button"
+                       href="{% url 'curriculum:subjects' %}">
+
+                        Explore Other Subjects
+
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="empty-state"
+                 id="emptyState"
+                 hidden>
+
+                <h3>No matching chapters</h3>
+
+                <p>
+                    Try another search or learning level.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT PROGRESS -->
+
+        <section class="learning-section"
+                 id="progress">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    YOUR LEARNING JOURNEY
+                </span>
+
+                <h2>My Progress</h2>
+
+                <p>
+                    Every lesson is another opportunity
+                    to learn something new.
+                </p>
+
+            </div>
+
+            <article class="progress-card">
+
+                <div class="progress-header">
+
+                    <h3>
+                        {{ subject.name }} Progress
+                    </h3>
+
+                    <strong>
+                        {{ progress_percentage }}%
+                    </strong>
+
+                </div>
+
+                <progress value="{{ progress_percentage }}"
+                          max="100"
+                          aria-label="Subject completion progress">
+
+                </progress>
+
+                <p>
+
+                    {{ completed_lessons }}
+                    of
+                    {{ lesson_count }}
+                    lessons completed.
+
+                </p>
+
+                <a class="primary-button"
+                   href="#chapters">
+
+                    Continue Learning →
+
+                </a>
+
+            </article>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <strong>MindVerse</strong>
+
+            <p>Inclusive Learning Lab</p>
+
+            <p>Explore · Listen · Learn · Practise</p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

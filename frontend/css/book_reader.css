@@ -1,0 +1,1247 @@
+
+/* ==========================================
+   MINDVERSE PREMIUM CLAYMORPHISM BOOK READER
+   ========================================== */
+
+:root {
+
+    --lavender: #C9B8FF;
+    --purple: #B8A2F5;
+    --pink: #FFA2B6;
+    --blue: #A8D8FF;
+    --mint: #BDEBD0;
+    --peach: #FFD6B5;
+    --yellow: #FFE69A;
+    --cream: #FDFBF7;
+    --white: #FFFFFF;
+    --dark: #302A4D;
+    --violet: #69549C;
+
+    --clay-shadow:
+        10px 12px 24px rgba(75, 53, 120, .14),
+        inset 5px 5px 10px rgba(255, 255, 255, .85),
+        inset -5px -6px 12px rgba(75, 53, 120, .10);
+
+    --clay-small:
+        5px 7px 12px rgba(75, 53, 120, .12),
+        inset 3px 3px 6px rgba(255, 255, 255, .85),
+        inset -3px -4px 7px rgba(75, 53, 120, .08);
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--dark);
+
+    background:
+        radial-gradient(
+            ellipse at 5% 20%,
+            #FFD9E5 0%,
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 95% 15%,
+            #C9B8FF 0%,
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 80% 90%,
+            #C8F0DD 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 5% 90%,
+            #FFE5C8 0%,
+            transparent 35%
+        ),
+        #F5F1FF;
+
+    background-attachment: fixed;
+
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+
+    border: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--dark);
+    cursor: pointer;
+
+    min-height: 48px;
+    padding: 13px 22px;
+
+    background: var(--white);
+    border-radius: 22px;
+
+    box-shadow: var(--clay-small);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible {
+
+    outline: 3px solid var(--violet);
+    outline-offset: 5px;
+
+}
+
+
+/* ==========================================
+   FLOATING HEADER
+   ========================================== */
+
+.topbar {
+
+    max-width: 1550px;
+
+    margin: 18px auto;
+    width: calc(100% - 48px);
+
+    padding: 16px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #FFFFFF,
+            #F6F0FF
+        );
+
+    box-shadow: var(--clay-shadow);
+
+}
+
+.brand {
+
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+
+}
+
+.brand small {
+
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    color: var(--violet);
+
+}
+
+.toolbar {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+}
+
+#fontToggle {
+    background: var(--lavender);
+}
+
+#readingToggle {
+    background: var(--blue);
+}
+
+#calmToggle {
+    background: var(--mint);
+}
+
+#fullscreenToggle {
+    background: var(--peach);
+}
+
+.toolbar button[aria-pressed="true"] {
+
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+
+}
+
+
+/* ==========================================
+   MAIN LEARNING AREA
+   ========================================== */
+
+.learning-room {
+
+    max-width: 1450px;
+    width: 100%;
+
+    margin: auto;
+    padding: 12px 40px 30px;
+
+}
+
+.breadcrumb {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 12px 20px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    border-radius: 20px;
+    background: #FFFFFFD9;
+
+    box-shadow: var(--clay-small);
+
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   COMPACT CLAY HERO
+   ========================================== */
+
+.lesson-heading {
+
+    position: relative;
+
+    text-align: center;
+
+    padding: 24px 25px;
+    margin: 22px 0 25px;
+
+    border-radius: 38px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #FFE1EB,
+            #E7D9FF 55%,
+            #DCEEFF
+        );
+
+    box-shadow: var(--clay-shadow);
+
+}
+
+.eyebrow {
+
+    display: inline-block;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    color: var(--violet);
+
+}
+
+.lesson-heading h1 {
+
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+
+    letter-spacing: -1.5px;
+
+    margin: 8px 0;
+
+}
+
+.lesson-heading p {
+
+    margin: 6px 0 15px;
+
+    font-size: 18px;
+    line-height: 1.5;
+
+}
+
+.lesson-counter {
+
+    display: inline-block;
+
+    padding: 10px 22px;
+
+    background: var(--yellow);
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow: var(--clay-small);
+
+}
+
+
+/* ==========================================
+   REALISTIC 3D CLAY BOOK
+   ========================================== */
+
+.book-stage {
+
+    perspective: 1800px;
+
+    padding: 8px 0 35px;
+
+}
+
+.book {
+
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #C9B8FF,
+            #8C71C7
+        );
+
+    border: 2px solid #DCCFFF;
+    border-radius: 35px;
+
+    box-shadow:
+        0 8px 0 #8066B7,
+        0 14px 0 #6C549D,
+        0 28px 40px rgba(65, 42, 110, .25),
+        inset 5px 5px 12px #FFFFFF80,
+        inset -6px -6px 14px #58428540;
+
+    animation: bookEntrance .6s ease-out;
+
+}
+
+.book::before {
+
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    left: 20px;
+    right: 20px;
+    bottom: 5px;
+
+    height: 25px;
+
+    border-radius: 0 0 25px 25px;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            #F7F0DE 0px,
+            #F7F0DE 3px,
+            #DED3BF 4px,
+            #F7F0DE 5px
+        );
+
+    transform: translateY(12px);
+
+}
+
+.book-page {
+
+    position: relative;
+
+    min-width: 0;
+    min-height: 430px;
+
+    padding: 30px;
+
+    background: var(--cream);
+
+}
+
+.left-page {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border-radius: 25px 6px 6px 25px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #FFFDF7 85%,
+            #F2E9D9
+        );
+
+    box-shadow:
+        inset 5px 5px 15px #FFFFFF,
+        inset -12px 0 20px #5842850C;
+
+}
+
+.right-page {
+
+    border-radius: 6px 25px 25px 6px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #F2E9D9,
+            #FFFDF7 12%
+        );
+
+    box-shadow:
+        inset -5px 5px 15px #FFFFFF,
+        inset 12px 0 20px #5842850C;
+
+    transform-origin: left center;
+
+}
+
+.page-label {
+
+    display: inline-block;
+
+    padding: 10px 18px;
+    margin-bottom: 20px;
+
+    border-radius: 18px;
+
+    background: var(--lavender);
+
+    color: var(--dark);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    box-shadow: var(--clay-small);
+
+}
+
+.right-page .page-label {
+    background: var(--peach);
+}
+
+
+/* ==========================================
+   REAL PHOTOGRAPH CLAY FRAME
+   ========================================== */
+
+.lesson-picture {
+
+    display: block;
+
+    width: 100%;
+    max-width: 390px;
+    height: 260px;
+
+    padding: 14px;
+
+    object-fit: contain;
+
+    background: #FFFFFF;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 32px;
+
+    box-shadow:
+        10px 12px 20px #302A4D18,
+        inset 5px 5px 10px #DAD0EF60;
+
+    transition: transform .25s ease;
+
+}
+
+.lesson-picture:hover {
+    transform: translateY(-4px);
+}
+
+.picture-placeholder {
+
+    width: 100%;
+    max-width: 350px;
+
+    padding: 50px 20px;
+
+    font-size: 95px;
+
+    background: var(--blue);
+
+    border-radius: 32px;
+
+    box-shadow: var(--clay-shadow);
+
+}
+
+.left-page h2 {
+
+    font-size: 30px;
+    font-weight: 900;
+
+    margin: 20px 0 4px;
+
+}
+
+.left-page p {
+
+    margin: 0 0 12px;
+
+    color: var(--violet);
+    font-weight: 600;
+
+}
+
+.page-number {
+
+    position: absolute;
+
+    bottom: 12px;
+    left: 20px;
+
+    padding: 5px 12px;
+
+    background: var(--lavender);
+    border-radius: 12px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+}
+
+
+/* ==========================================
+   PASTEL LEARNING CONTENT CARDS
+   ========================================== */
+
+.content-block {
+
+    padding: 20px;
+
+    margin-bottom: 18px;
+
+    border-radius: 26px;
+
+    background: #FFF0C7;
+
+    box-shadow: var(--clay-small);
+
+    font-size: 20px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+}
+
+.content-block:nth-child(4n + 2) {
+    background: #DDF2FF;
+}
+
+.content-block:nth-child(4n + 3) {
+    background: #DDF5E8;
+}
+
+.content-block:nth-child(4n + 4) {
+    background: #FFE2EC;
+}
+
+.content-block h2 {
+
+    font-size: 28px;
+    font-weight: 800;
+
+    margin: 0 0 10px;
+
+}
+
+.content-block p {
+    margin: 8px 0;
+}
+
+.content-image,
+video {
+
+    width: 100%;
+    max-height: 350px;
+
+    object-fit: contain;
+
+    background: white;
+
+    padding: 8px;
+    border-radius: 24px;
+
+}
+
+audio {
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   3D VOICE CONTROLS
+   ========================================== */
+
+.voice-controls {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 22px;
+
+}
+
+.purple-button {
+
+    background:
+        linear-gradient(
+            145deg,
+            #C9B8FF,
+            #AC93EF
+        );
+
+    color: var(--dark);
+
+    padding: 15px 30px;
+
+    font-size: 17px;
+
+}
+
+#stopVoice {
+    background: var(--peach);
+}
+
+#voiceStatus,
+#completionStatus {
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--violet);
+
+}
+
+
+/* ==========================================
+   COMPLETION BUTTON
+   ========================================== */
+
+.completion-panel {
+
+    max-width: 1200px;
+
+    margin: 12px auto 22px;
+
+    text-align: center;
+
+}
+
+.complete-button {
+
+    width: 100%;
+
+    padding: 20px 30px;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    background:
+        linear-gradient(
+            145deg,
+            #D9F8E5,
+            #A9DFC0
+        );
+
+    border-radius: 25px;
+
+    box-shadow: var(--clay-shadow);
+
+}
+
+.complete-button:disabled {
+    background: #C5E7D1;
+}
+
+
+/* ==========================================
+   FLOATING NAVIGATION BUTTONS
+   ========================================== */
+
+.book-navigation {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    max-width: 1200px;
+    margin: auto;
+
+}
+
+.nav-button {
+
+    flex: 1;
+
+    min-width: 130px;
+
+    padding: 18px 24px;
+
+    text-align: center;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    background: var(--blue);
+
+    border-radius: 23px;
+
+    box-shadow: var(--clay-shadow);
+
+    transition: transform .2s ease;
+
+}
+
+.nav-button:nth-child(2) {
+    background: var(--yellow);
+}
+
+.nav-button.next-button {
+    background: var(--lavender);
+}
+
+a.nav-button:hover {
+    transform: translateY(-4px);
+}
+
+.disabled {
+    opacity: .5;
+}
+
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+footer {
+
+    padding: 20px;
+
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--violet);
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+.large-text .content-block {
+    font-size: 27px;
+}
+
+.large-text .content-block h2 {
+    font-size: 34px;
+}
+
+.reading-mode .content-block {
+
+    font-family: Verdana, Arial, sans-serif;
+
+    letter-spacing: 1px;
+    word-spacing: 3px;
+    line-height: 2;
+
+    background: #FFFDF5;
+
+}
+
+.calm-mode {
+    background: #F5F1FF;
+}
+
+.calm-mode .lesson-heading {
+    background: #EAE3F7;
+}
+
+.calm-mode .content-block {
+    background: #F7F2E8;
+}
+
+.calm-mode *,
+.calm-mode *::before,
+.calm-mode *::after {
+
+    animation: none !important;
+    transition: none !important;
+
+}
+
+.calm-mode button:hover,
+.calm-mode a:hover,
+.calm-mode .lesson-picture:hover {
+
+    transform: none;
+
+}
+
+
+/* ==========================================
+   BOOK ANIMATIONS
+   ========================================== */
+
+.page-turn .right-page {
+
+    animation: turnPage .3s ease-in forwards;
+
+}
+
+@keyframes bookEntrance {
+
+    from {
+
+        opacity: 0;
+        transform:
+            translateY(20px)
+            rotateX(8deg);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform:
+            translateY(0)
+            rotateX(0);
+
+    }
+
+}
+
+@keyframes turnPage {
+
+    from {
+
+        transform: rotateY(0);
+
+    }
+
+    to {
+
+        transform: rotateY(-65deg);
+        opacity: .4;
+
+    }
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+    .learning-room {
+        padding: 12px 22px 25px;
+    }
+
+    .book-page {
+        padding: 24px;
+    }
+
+    .lesson-picture {
+        height: 230px;
+    }
+
+    .content-block {
+        font-size: 18px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 750px) {
+
+    .topbar {
+
+        width: calc(100% - 24px);
+
+        margin: 12px auto;
+        padding: 18px;
+
+        border-radius: 24px;
+
+    }
+
+    .toolbar {
+        gap: 8px;
+    }
+
+    .toolbar button {
+
+        padding: 10px 12px;
+        font-size: 12px;
+
+    }
+
+    .learning-room {
+        padding: 10px 14px 25px;
+    }
+
+    .lesson-heading {
+
+        padding: 22px 15px;
+        border-radius: 26px;
+
+    }
+
+    .book {
+
+        grid-template-columns: 1fr;
+
+        gap: 5px;
+        padding: 9px;
+
+        border-radius: 25px;
+
+    }
+
+    .book-page {
+
+        min-height: auto;
+        padding: 20px;
+
+        border-radius: 18px;
+
+    }
+
+    .lesson-picture {
+        height: 220px;
+    }
+
+    .content-block {
+
+        padding: 18px;
+        font-size: 18px;
+
+    }
+
+    .nav-button {
+
+        min-width: 95px;
+        padding: 15px 10px;
+
+        font-size: 13px;
+
+    }
+
+    .book-navigation {
+        gap: 10px;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION SUPPORT
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+    button:hover,
+    a:hover,
+    .lesson-picture:hover {
+
+        transform: none;
+
+    }
+
+}
+
+/* ==========================================
+   MULTILINGUAL CLAYMORPHISM VOICE LAB
+   ========================================== */
+
+.voice-lab {
+
+    padding: 24px;
+    margin-top: 24px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        145deg,
+        #F0E8FF,
+        #E3D8FA
+    );
+
+    box-shadow:
+        8px 10px 20px #302A4D15,
+        inset 4px 4px 10px #FFFFFF,
+        inset -5px -5px 12px #69549C15;
+
+}
+
+.voice-lab-heading {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 22px;
+
+}
+
+.voice-icon {
+
+    display: grid;
+    place-items: center;
+
+    min-width: 60px;
+    height: 60px;
+
+    font-size: 28px;
+
+    background: #C9B8FF;
+    border-radius: 20px;
+
+    box-shadow: var(--clay-small);
+
+}
+
+.voice-lab-heading h3 {
+
+    margin: 0;
+
+    font-size: 22px;
+    font-weight: 800;
+
+}
+
+.voice-lab-heading p {
+
+    margin: 5px 0 0;
+
+    font-size: 14px;
+    color: #69549C;
+
+}
+
+.voice-lab label {
+
+    display: block;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin: 15px 0 8px;
+
+}
+
+.voice-lab select {
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 12px 16px;
+
+    font: inherit;
+    font-weight: 600;
+    color: #302A4D;
+
+    background: #FFFFFF;
+
+    border: 2px solid #E7DDF8;
+    border-radius: 18px;
+
+    box-shadow: var(--clay-small);
+
+}
+
+.voice-lab select:focus-visible {
+
+    outline: 3px solid #69549C;
+    outline-offset: 3px;
+
+}
+
+.voice-action-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+    margin-top: 22px;
+
+}
+
+.voice-action-grid button {
+
+    min-height: 54px;
+
+    padding: 12px;
+
+    border-radius: 18px;
+
+    font-weight: 700;
+
+    box-shadow: var(--clay-small);
+
+}
+
+#voicePlay {
+    background: #C9B8FF;
+}
+
+#voicePause {
+    background: #FFE69A;
+}
+
+#voiceResume {
+    background: #A8D8FF;
+}
+
+#voiceStop {
+    background: #FFD6B5;
+}
+
+#voiceRepeat {
+
+    grid-column: 1 / -1;
+
+    background: #BDEBD0;
+
+}
+
+.voice-action-grid button:disabled {
+
+    opacity: .5;
+
+    cursor: default;
+
+}
+
+#voiceStatus {
+
+    min-height: 24px;
+
+    margin: 16px 0 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #51416F;
+
+}
+
+.calm-mode .voice-lab {
+
+    background: #F0EDF7;
+
+}
+
+@media (max-width: 500px) {
+
+    .voice-lab {
+        padding: 18px;
+    }
+
+    .voice-lab-heading h3 {
+        font-size: 18px;
+    }
+
+}
+/* Hide separate Kannada audio player */
+
+.local-kannada-audio {
+    display: none !important;
+}
+
+audio[hidden] {
+    display: none !important;
+}
+/* Hide separate audio and compatibility controls */
+
+[hidden] {
+    display: none !important;
+}
+
+.local-kannada-audio {
+    display: none !important;
+}

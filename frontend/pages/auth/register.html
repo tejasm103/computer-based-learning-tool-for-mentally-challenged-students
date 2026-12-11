@@ -1,0 +1,108 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/auth.css' %}">
+</head>
+
+<body class="library-auth">
+
+    <main class="library-window">
+
+        <header class="library-header">
+
+            <a href="{% url 'home' %}"
+               class="library-logo">
+                <span>Mind</span>Verse
+            </a>
+
+            <div class="header-actions">
+
+                <span>Already have an account?</span>
+
+                <a href="{% url 'accounts:login' %}"
+                   class="signup-button">
+                    Log In
+                </a>
+
+            </div>
+
+        </header>
+
+        <section class="library-content register-content">
+
+            <div class="login-section register-section">
+
+                <h1>Sign Up</h1>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="login-error" role="alert">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+
+                        <div class="input-group">
+
+                            {{ field.label_tag }}
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <div class="help-text">
+                                    {{ field.help_text }}
+                                </div>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <div class="login-error"
+                                     role="alert">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                    <button type="submit"
+                            class="login-button">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="login-caption">
+                    Administrator approval is required.
+                </p>
+
+            </div>
+
+            <div class="illustration-section">
+
+                <img
+                    src="{% static 'assets/images/mindverse-books.png' %}"
+                    alt="Stack of colourful books"
+                    class="books-illustration">
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,469 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MindVerse | Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/student_dashboard.css' %}?v=5">
+
+</head>
+
+<body>
+
+<!-- ==========================
+     SIDEBAR
+=========================== -->
+
+<aside class="sidebar">
+
+    <a href="/dashboard/" class="brand">
+
+        <span class="logo">M</span>
+
+        <span>
+            MindVerse
+            <small>Inclusive Learning Lab</small>
+        </span>
+
+    </a>
+
+    <p class="menu-label">LEARNING SPACE</p>
+
+    <nav>
+
+        <a class="active" href="/student-dashboard/">
+            🏠 Dashboard
+        </a>
+
+        <a href="/dashboard/">
+            📚 Animated Bookshelf
+        </a>
+
+        <a href="/subjects/">
+            📖 Subjects and Lessons
+        </a>
+<a href="/learning-videos/">
+    🎬 Learning Videos
+</a>
+        
+
+        <a href="#recent">
+            📝 Continue Learning
+        </a>
+
+        <a href="#games">
+            🎮 Learning Games
+        </a>
+
+        <a href="#progress">
+            📊 My Progress
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <p>Learn at your own pace.</p>
+
+        <button id="calmToggle"
+                type="button"
+                aria-pressed="false">
+
+            🌿 Calm Mode
+
+        </button>
+
+        <button id="fontToggle"
+                type="button"
+                aria-pressed="false">
+
+            Aa Large Text
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- ==========================
+     MAIN DASHBOARD
+=========================== -->
+
+<main class="main-content">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div>
+
+            <small>YOUR LEARNING SPACE</small>
+
+            <h2>Student Dashboard</h2>
+
+        </div>
+
+        <div class="profile">
+
+            <span class="avatar">
+                {{ request.user.username|first|upper }}
+            </span>
+
+            <span>
+                {{ request.user.username }}
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- WELCOME BANNER -->
+
+    <section class="hero soft-card">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                EXPLORE · LEARN · GROW
+            </span>
+
+            <h1>
+                Welcome, {{ request.user.username }}!
+            </h1>
+
+            <p>
+                Discover new lessons, practice your skills
+                and enjoy learning at your own pace.
+            </p>
+
+            <a class="primary-button" href="/subjects/">
+                Start Learning →
+            </a>
+
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+
+            <div class="decorative-book book-one">
+                ABC
+            </div>
+
+            <div class="decorative-book book-two">
+                123
+            </div>
+
+            <div class="decorative-book book-three">
+                ✦
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+         REAL-WORLD LEARNING
+    =========================== -->
+
+    
+
+
+    <!-- ==========================
+         LEARNING STATISTICS
+    =========================== -->
+
+    <section class="stats-grid">
+
+        <article class="soft-card stat">
+
+            <span class="stat-icon">📚</span>
+
+            <strong>{{ subject_count }}</strong>
+
+            <p>Learning Subjects</p>
+
+        </article>
+
+        <article class="soft-card stat">
+
+            <span class="stat-icon">📖</span>
+
+            <strong>{{ lesson_count }}</strong>
+
+            <p>Available Lessons</p>
+
+        </article>
+
+        <article class="soft-card stat">
+
+            <span class="stat-icon">🏆</span>
+
+            <strong>{{ completed_count }}</strong>
+
+            <p>Completed Lessons</p>
+
+        </article>
+
+        <article class="soft-card stat">
+
+            <span class="stat-icon">📊</span>
+
+            <strong>{{ progress_percentage }}%</strong>
+
+            <p>Overall Progress</p>
+
+        </article>
+
+    </section>
+
+
+    <!-- ==========================
+         CONTINUE LEARNING
+    =========================== -->
+
+    <section id="recent">
+
+        <div class="section-heading">
+
+            <h2>Continue Learning</h2>
+
+            <a href="/subjects/">
+                View subjects →
+            </a>
+
+        </div>
+
+        <div class="learning-grid">
+
+            {% for item in recent_lessons %}
+
+            <a class="soft-card lesson-card"
+               href="{% url 'curriculum:lesson_detail' item.lesson.chapter.subject.slug item.lesson.chapter.slug item.lesson.slug %}">
+
+                {% if item.lesson.thumbnail %}
+
+                <img src="{% static item.lesson.thumbnail %}"
+                     alt="{{ item.lesson.title }}"
+                     loading="lazy">
+
+                {% else %}
+
+                <div class="lesson-placeholder">
+                    📖
+                </div>
+
+                {% endif %}
+
+                <small>
+                    {{ item.lesson.chapter.subject.name }}
+                </small>
+
+                <h3>{{ item.lesson.title }}</h3>
+
+                <progress
+                    value="{{ item.progress_percentage }}"
+                    max="100"
+                    aria-label="Lesson progress">
+                </progress>
+
+                <span>
+                    {{ item.progress_percentage }}% completed
+                </span>
+
+            </a>
+
+            {% empty %}
+
+            <article class="soft-card empty-state">
+
+                <span>📖</span>
+
+                <h3>Your learning journey starts here</h3>
+
+                <p>Choose a subject to begin.</p>
+
+                <a class="primary-button"
+                   href="/subjects/">
+
+                    Explore Subjects
+
+                </a>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+         FEATURED SUBJECTS
+    =========================== -->
+
+    <section id="subjects">
+
+        <div class="section-heading">
+
+            <h2>Explore Subjects</h2>
+
+            <a href="/subjects/">
+                View all →
+            </a>
+
+        </div>
+
+        <div class="subject-grid">
+
+            {% for subject in featured_subjects %}
+
+            <a class="soft-card subject-card"
+               href="{% url 'curriculum:subject_detail' subject.slug %}">
+
+                {% if subject.image %}
+
+                <img src="{% static subject.image %}"
+                     alt="{{ subject.name }}"
+                     loading="lazy">
+
+                {% else %}
+
+                <div class="lesson-placeholder">
+
+                    {{ subject.icon }}
+
+                </div>
+
+                {% endif %}
+
+                <h3>{{ subject.name }}</h3>
+
+                <span>Explore Subject →</span>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+         PLAY AND PRACTICE
+    =========================== -->
+
+    <section id="games">
+
+        <div class="section-heading">
+
+            <h2>Play and Practice</h2>
+
+        </div>
+
+        <div class="game-grid">
+
+            <a class="soft-card game-card"
+               href="/subjects/mathematics/">
+
+                <span>🔢</span>
+
+                <h3>Mathematics Lab</h3>
+
+                <p>Numbers and calculations</p>
+
+            </a>
+
+            <a class="soft-card game-card"
+               href="/subjects/colours/">
+
+                <span>🎨</span>
+
+                <h3>Colour Learning</h3>
+
+                <p>Explore different colours</p>
+
+            </a>
+
+            <a class="soft-card game-card"
+               href="/subjects/animals/">
+
+                <span>🐘</span>
+
+                <h3>Animal Learning</h3>
+
+                <p>Discover the animal world</p>
+
+            </a>
+
+            <a class="soft-card game-card"
+               href="/subjects/fruits/">
+
+                <span>🍎</span>
+
+                <h3>Fruit Learning</h3>
+
+                <p>Recognise everyday fruits</p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+         LEARNING PROGRESS
+    =========================== -->
+
+    <section id="progress"
+             class="soft-card progress-panel">
+
+        <h2>Your Learning Journey</h2>
+
+        <p>
+            {{ completed_count }} of {{ lesson_count }}
+            lessons completed.
+        </p>
+
+        <progress
+            value="{{ progress_percentage }}"
+            max="100"
+            aria-label="Overall learning progress">
+        </progress>
+
+        <strong>{{ progress_percentage }}%</strong>
+
+        <p>Every lesson is a step forward.</p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        MindVerse · Inclusive Learning Lab
+
+    </footer>
+
+</main>
+
+
+<script defer
+        src="{% static 'js/student_dashboard.js' %}?v=5">
+</script>
+
+</body>
+</html>

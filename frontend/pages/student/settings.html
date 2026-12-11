@@ -1,0 +1,393 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet"
+      href="{% static 'css/accessibility.css' %}">
+
+<script defer
+        src="{% static 'js/accessibility.js' %}">
+</script>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/settings.css' %}">
+
+    <script defer
+            src="{% static 'js/settings.js' %}">
+    </script>
+
+</head>
+
+<body
+    data-save-url="{% url 'curriculum:save_student_preferences' %}"
+    data-reset-url="{% url 'curriculum:reset_student_preferences' %}">
+
+{{ preference_json|json_script:"preferenceData" }}
+
+<div hidden>
+    {% csrf_token %}
+</div>
+
+<header class="topbar">
+
+    <a class="brand" href="/dashboard/">
+        📚 MindVerse
+    </a>
+
+    <nav>
+
+        <a href="/student-dashboard/">
+            Dashboard
+        </a>
+
+        <a href="/dashboard/">
+            Bookshelf
+        </a>
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div>
+
+            <span class="eyebrow">
+                PERSONALISED LEARNING
+            </span>
+
+            <h1>Make learning yours.</h1>
+
+            <p>
+                Choose the learning environment
+                that works best for you.
+            </p>
+
+        </div>
+
+        <div class="hero-icon" aria-hidden="true">
+            ⚙️
+        </div>
+
+    </section>
+
+    <!-- STUDENT PROFILE -->
+
+    <section class="profile panel">
+
+        <div class="avatar">👤</div>
+
+        <div>
+
+            <span class="eyebrow">
+                STUDENT PROFILE
+            </span>
+
+            <h2>{{ student_name }}</h2>
+
+            <p>Username: {{ request.user.username }}</p>
+
+            <span class="approved">
+                Approved Student Account
+            </span>
+
+        </div>
+
+    </section>
+
+    <div class="settings-grid">
+
+        <!-- ACCESSIBILITY -->
+
+        <section class="panel">
+
+            <h2>♿ Accessibility</h2>
+
+            <label class="setting-row">
+
+                <span>
+                    <strong>Calm Mode</strong>
+                    <small>Reduce visual distractions.</small>
+                </span>
+
+                <input type="checkbox"
+                       class="switch"
+                       id="calm_mode">
+
+            </label>
+
+            <label class="setting-row">
+
+                <span>
+                    <strong>Large Text</strong>
+                    <small>Increase reading size.</small>
+                </span>
+
+                <input type="checkbox"
+                       class="switch"
+                       id="large_text">
+
+            </label>
+
+            <label class="setting-row">
+
+                <span>
+                    <strong>High Contrast</strong>
+                    <small>Improve text visibility.</small>
+                </span>
+
+                <input type="checkbox"
+                       class="switch"
+                       id="high_contrast">
+
+            </label>
+
+            <label class="setting-row">
+
+                <span>
+                    <strong>Animations</strong>
+                    <small>Enable gentle movement.</small>
+                </span>
+
+                <input type="checkbox"
+                       class="switch"
+                       id="animations">
+
+            </label>
+
+        </section>
+
+        <!-- VOICE SETTINGS -->
+
+        <section class="panel">
+
+            <h2>🔊 Voice Assistance</h2>
+
+            <label class="setting-row">
+
+                <span>
+                    <strong>Enable Voice</strong>
+                    <small>Listen to learning content.</small>
+                </span>
+
+                <input type="checkbox"
+                       class="switch"
+                       id="voice_enabled">
+
+            </label>
+
+            <label class="field">
+
+                Preferred Language
+
+                <select id="voice_language">
+
+                    <option value="en-IN">
+                        English
+                    </option>
+
+                    <option value="kn-IN">
+                        ಕನ್ನಡ — Kannada
+                    </option>
+
+                    <option value="hi-IN">
+                        हिन्दी — Hindi
+                    </option>
+
+                </select>
+
+            </label>
+
+            <label class="field">
+
+                Voice Speed
+
+                <strong id="speedValue">0.8×</strong>
+
+                <input type="range"
+                       id="voice_speed"
+                       min="0.5"
+                       max="1.2"
+                       step="0.1">
+
+            </label>
+
+            <button id="testVoice"
+                    class="secondary">
+                🔊 Test Voice
+            </button>
+
+        </section>
+
+        <!-- LEARNING PREFERENCES -->
+
+        <section class="panel">
+
+            <h2>📚 Learning Preferences</h2>
+
+            <label class="field">
+
+                Preferred Learning Level
+
+                <select id="preferred_level">
+
+                    <option value="foundation">
+                        Foundation
+                    </option>
+
+                    <option value="basic">
+                        Basic
+                    </option>
+
+                    <option value="intermediate">
+                        Intermediate
+                    </option>
+
+                    <option value="advanced">
+                        Advanced
+                    </option>
+
+                    <option value="higher">
+                        Higher
+                    </option>
+
+                    <option value="expert">
+                        Expert
+                    </option>
+
+                </select>
+
+            </label>
+
+            <p class="description">
+
+                Choose a preferred starting level.
+                You can still explore other levels.
+
+            </p>
+
+        </section>
+
+        <!-- BREAK REMINDERS -->
+
+        <section class="panel">
+
+            <h2>🌱 Learning Breaks</h2>
+
+            <label class="setting-row">
+
+                <span>
+
+                    <strong>Break Reminder</strong>
+
+                    <small>
+                        Optional reminder during learning.
+                    </small>
+
+                </span>
+
+                <input type="checkbox"
+                       class="switch"
+                       id="break_reminder">
+
+            </label>
+
+            <label class="field">
+
+                Reminder Interval
+
+                <select id="break_minutes">
+
+                    <option value="10">10 minutes</option>
+
+                    <option value="15">15 minutes</option>
+
+                    <option value="20">20 minutes</option>
+
+                    <option value="30">30 minutes</option>
+
+                    <option value="45">45 minutes</option>
+
+                    <option value="60">60 minutes</option>
+
+                </select>
+
+            </label>
+
+        </section>
+
+    </div>
+
+    <!-- LIVE PREVIEW -->
+
+    <section class="panel">
+
+        <h2>👁️ Learning Preview</h2>
+
+        <div class="preview">
+
+            <div class="preview-icon">📖</div>
+
+            <h3>Welcome to MindVerse!</h3>
+
+            <p>
+                Explore new ideas, practise your skills
+                and learn at your own pace.
+            </p>
+
+            <button class="primary"
+                    id="previewVoice">
+                Listen to Preview
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SAVE SETTINGS -->
+
+    <section class="panel save-panel">
+
+        <h2>Save Your Preferences</h2>
+
+        <p>
+            Your preferences are saved to your student account.
+        </p>
+
+        <div class="actions">
+
+            <button class="primary"
+                    id="saveSettings">
+                Save Settings
+            </button>
+
+            <button class="secondary"
+                    id="resetSettings">
+                Restore Defaults
+            </button>
+
+        </div>
+
+        <p id="saveStatus"
+           role="status"
+           aria-live="polite">
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    MindVerse — Inclusive Learning Lab
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>MindVerse | Assignments</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/assignments.css' %}">
+
+    <script defer
+            src="{% static 'js/assignments.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="/dashboard/">
+        MindVerse
+    </a>
+
+    <nav>
+
+        <a href="/student-dashboard/">
+            Dashboard
+        </a>
+
+        <a href="/dashboard/">
+            Bookshelf
+        </a>
+
+        <button id="calmToggle"
+                type="button"
+                aria-pressed="false">
+            Calm Mode
+        </button>
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div>
+
+            <small>
+                THINK · WRITE · PRACTISE
+            </small>
+
+            <h1>My Learning Assignments</h1>
+
+            <p>
+                Explore questions and practise
+                what you have learned.
+            </p>
+
+            <a class="button" href="#library">
+                Explore Assignments
+            </a>
+
+        </div>
+
+        <span class="hero-art"
+              aria-hidden="true">
+            📝
+        </span>
+
+    </section>
+
+    <section class="stats">
+
+        <article>
+            <strong>{{ total_count }}</strong>
+            <p>Available Assignments</p>
+        </article>
+
+        <article>
+            <strong>{{ submitted_count }}</strong>
+            <p>Submitted</p>
+        </article>
+
+        <article>
+            <strong>{{ pending_count }}</strong>
+            <p>To Complete</p>
+        </article>
+
+    </section>
+
+    <section id="library">
+
+        <h2>Choose an Assignment</h2>
+
+        <div class="filters">
+
+            <input type="search"
+                   id="assignmentSearch"
+                   placeholder="Search assignments..."
+                   aria-label="Search assignments">
+
+            <select id="statusFilter"
+                    aria-label="Assignment status">
+
+                <option value="">
+                    All Assignments
+                </option>
+
+                <option value="not_started">
+                    Not Started
+                </option>
+
+                <option value="draft">
+                    Saved Drafts
+                </option>
+
+                <option value="submitted">
+                    Submitted
+                </option>
+
+                <option value="reviewed">
+                    Reviewed
+                </option>
+
+            </select>
+
+        </div>
+
+        <p id="searchStatus" aria-live="polite">
+            {{ total_count }} assignments
+        </p>
+
+        <div class="assignment-grid">
+
+            {% for assignment in assignments %}
+
+            <article class="assignment-card"
+
+                     data-name="{{ assignment.title|lower }} {{ assignment.subject|lower }}"
+
+                     data-status="{{ assignment.status }}">
+
+                <div class="card-art">
+
+                    {% if assignment.image %}
+
+                    <img
+                        src="{% static assignment.image %}"
+                        alt="{{ assignment.subject }}"
+                        loading="lazy">
+
+                    {% else %}
+
+                    <span>{{ assignment.icon }}</span>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="card-content">
+
+                    <small>
+                        {{ assignment.subject }}
+                    </small>
+
+                    <h3>{{ assignment.title }}</h3>
+
+                    <p>{{ assignment.description }}</p>
+
+                    <p>
+                        {{ assignment.question_count }}
+                        questions
+                    </p>
+
+                    <span class="status">
+
+                        {% if assignment.status == "reviewed" %}
+
+                            Reviewed
+
+                        {% elif assignment.status == "submitted" %}
+
+                            Submitted
+
+                        {% elif assignment.status == "draft" %}
+
+                            Draft Saved
+
+                        {% else %}
+
+                            Not Started
+
+                        {% endif %}
+
+                    </span>
+
+                    <a class="button"
+
+                       href="{% url 'curriculum:assignment_detail' assignment.id %}">
+
+                        {% if assignment.status == "reviewed" or assignment.status == "submitted" %}
+
+                            View Assignment
+
+                        {% elif assignment.status == "draft" %}
+
+                            Continue Assignment
+
+                        {% else %}
+
+                            Start Assignment
+
+                        {% endif %}
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <p>
+                No assignments have been published yet.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer>
+        MindVerse · Inclusive Learning Lab
+    </footer>
+
+</main>
+
+</body>
+</html>

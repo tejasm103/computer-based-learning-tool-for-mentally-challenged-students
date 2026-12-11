@@ -1,0 +1,187 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ assignment.title }} | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/assignments.css' %}">
+
+    <script defer
+            src="{% static 'js/assignments.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="/assignments/">
+        ← All Assignments
+    </a>
+
+    <button id="calmToggle"
+            type="button"
+            aria-pressed="false">
+        Calm Mode
+    </button>
+
+</header>
+
+<main class="container workspace">
+
+    <section class="hero">
+
+        <div>
+
+            <small>
+                {{ assignment.subject.name }}
+            </small>
+
+            <h1>{{ assignment.title }}</h1>
+
+            <p>{{ assignment.instructions }}</p>
+
+        </div>
+
+    </section>
+
+    {% for message in messages %}
+
+    <div class="message" role="status">
+        {{ message }}
+    </div>
+
+    {% endfor %}
+
+    {% if locked %}
+
+    <section class="question-card">
+
+        <h2>{{ submission.get_status_display }}</h2>
+
+        <p>
+            Your assignment has been submitted.
+        </p>
+
+        {% if submission.status == "reviewed" %}
+
+        <h3>
+            Marks: {{ submission.marks_awarded|default_if_none:"Not assigned" }}
+        </h3>
+
+        <p>{{ submission.teacher_feedback }}</p>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {% for question in questions %}
+
+        <article class="question-card">
+
+            <small>
+                QUESTION {{ forloop.counter }}
+                OF {{ questions|length }}
+            </small>
+
+            <h2 id="question_{{ question.id }}">
+                {{ question.question }}
+            </h2>
+
+            {% if question.image %}
+
+            <img class="question-image"
+                 src="{% static question.image %}"
+                 alt="Picture for question {{ forloop.counter }}">
+
+            {% endif %}
+
+            <button class="listen-button"
+                    type="button"
+                    data-speak="{{ question.question }}">
+
+                🔊 Listen
+
+            </button>
+
+            {% if question.hint %}
+
+            <details class="hint">
+
+                <summary>Show Hint</summary>
+
+                <p>{{ question.hint }}</p>
+
+            </details>
+
+            {% endif %}
+
+            <label for="answer_{{ question.id }}">
+                Your Answer
+            </label>
+
+            <textarea
+                id="answer_{{ question.id }}"
+                name="answer_{{ question.id }}"
+                rows="4"
+                maxlength="5000"
+                placeholder="Write your answer here..."
+                {% if locked %}readonly{% endif %}>{{ question.saved_answer }}</textarea>
+
+        </article>
+
+        {% endfor %}
+
+        {% if not locked and questions %}
+
+        <div class="form-actions">
+
+            <button type="submit"
+                    name="action"
+                    value="draft"
+                    class="secondary-button">
+
+                Save Draft
+
+            </button>
+
+            <button type="submit"
+                    name="action"
+                    value="submit"
+                    class="button">
+
+                Submit Assignment
+
+            </button>
+
+        </div>
+
+        {% endif %}
+
+    </form>
+
+    <footer>
+        MindVerse · Learn at your own pace
+    </footer>
+
+</main>
+
+</body>
+</html>

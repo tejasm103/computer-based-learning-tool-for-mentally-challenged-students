@@ -1,0 +1,522 @@
+
+:root {
+
+    --cream: #FDFBF7;
+    --lavender: #C9B8FF;
+    --purple: #7655C5;
+    --pink: #FFA2B6;
+    --mint: #BDEBD0;
+    --blue: #A8D8FF;
+    --yellow: #FFE69A;
+    --dark: #302A4D;
+
+}
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+    font-family: "Segoe UI", "Nirmala UI", sans-serif;
+    color: var(--dark);
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            #E9DEFF,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 30%,
+            #D9F3E4,
+            transparent 35%
+        ),
+        var(--cream);
+
+    min-height: 100vh;
+
+}
+
+button,
+select,
+a {
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+button,
+select {
+
+    font: inherit;
+
+}
+
+button,
+.button {
+
+    min-height: 48px;
+    border: 0;
+    border-radius: 18px;
+    padding: 12px 20px;
+    font-weight: 700;
+    color: var(--dark);
+    background: #EEE7FF;
+    cursor: pointer;
+    text-decoration: none;
+
+    box-shadow:
+        inset 3px 3px 5px #FFFFFFAA,
+        4px 5px 10px #302A4D18;
+
+    transition:
+        transform 180ms ease,
+        background 180ms ease;
+
+}
+
+button:hover:not(:disabled) {
+
+    transform: translateY(-2px);
+
+}
+
+button:disabled {
+
+    opacity: .5;
+    cursor: not-allowed;
+
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+
+    outline: 3px solid var(--purple);
+    outline-offset: 5px;
+
+}
+
+.topbar {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 20px 5%;
+    background: #FFFFFFCC;
+
+}
+
+.brand {
+
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--dark);
+    text-decoration: none;
+
+}
+
+.brand span {
+
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+
+}
+
+.toolbar {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+}
+
+.game-room {
+
+    width: min(1050px, 94%);
+    margin: 30px auto;
+
+}
+
+.hero {
+
+    text-align: center;
+    padding: 25px 15px;
+
+}
+
+.eyebrow {
+
+    color: var(--purple);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 800;
+
+}
+
+.hero h1 {
+
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 14px 0;
+
+}
+
+.hero p {
+
+    font-size: 18px;
+
+}
+
+.settings-panel {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 20px;
+    background: #FFFFFF;
+    border-radius: 25px;
+    margin-bottom: 22px;
+
+}
+
+label {
+
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+
+}
+
+select {
+
+    width: 100%;
+    min-height: 48px;
+    border: 2px solid #E6DDF7;
+    border-radius: 14px;
+    background: #FAF8FF;
+    padding: 10px;
+    color: var(--dark);
+
+}
+
+.stats {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+
+}
+
+.stat-card {
+
+    padding: 18px;
+    border-radius: 24px;
+    background: var(--lavender);
+    text-align: center;
+
+    box-shadow:
+        inset 5px 5px 10px #FFFFFF66,
+        6px 8px 16px #302A4D15;
+
+}
+
+.stat-card:nth-child(2) {
+
+    background: var(--mint);
+
+}
+
+.stat-card:nth-child(3) {
+
+    background: var(--yellow);
+
+}
+
+.stat-card strong {
+
+    display: block;
+    font-size: 34px;
+    margin-top: 5px;
+
+}
+
+.game-panel {
+
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 36px;
+
+    box-shadow:
+        10px 14px 35px #302A4D15,
+        inset 4px 4px 12px #FFFFFF;
+
+}
+
+.question-header {
+
+    text-align: center;
+
+}
+
+.question-header h2 {
+
+    font-size: 32px;
+    margin: 8px 0;
+
+}
+
+.voice-controls {
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+}
+
+#voiceStatus {
+
+    font-size: 14px;
+    min-height: 20px;
+
+}
+
+.apple-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(110px, 1fr));
+
+    gap: 16px;
+    padding: 24px;
+    background: #F7F3FF;
+    border-radius: 28px;
+    margin: 20px 0;
+
+}
+
+.apple-card {
+
+    position: relative;
+    background: white;
+    border: 3px solid transparent;
+    border-radius: 22px;
+    min-height: 130px;
+    padding: 12px;
+
+}
+
+.apple-card img {
+
+    display: block;
+    width: 100%;
+    height: 95px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+
+}
+
+.apple-card.counted {
+
+    background: #DDF6E6;
+    border-color: #56A477;
+
+}
+
+.apple-card.counted:disabled {
+
+    opacity: 1;
+
+}
+
+.apple-number {
+
+    display: block;
+    font-size: 24px;
+    margin-top: 8px;
+
+}
+
+.count-display {
+
+    text-align: center;
+    padding: 15px;
+
+}
+
+.count-display strong {
+
+    display: block;
+    font-size: 55px;
+    color: var(--purple);
+
+}
+
+progress {
+
+    display: block;
+    width: 100%;
+    height: 18px;
+    accent-color: var(--purple);
+
+}
+
+.answer-section {
+
+    text-align: center;
+    padding: 25px 0 10px;
+
+}
+
+.answer-options {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+
+}
+
+.answer-button {
+
+    min-height: 75px;
+    font-size: 32px;
+    background: #EDE5FF;
+
+}
+
+.answer-button.correct {
+
+    background: var(--mint);
+    outline: 3px solid #38865B;
+
+}
+
+.answer-button.incorrect {
+
+    background: var(--yellow);
+
+}
+
+.feedback {
+
+    text-align: center;
+    min-height: 30px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.6;
+
+}
+
+.game-actions {
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+}
+
+.primary {
+
+    background: var(--purple);
+    color: white;
+
+}
+
+footer {
+
+    text-align: center;
+    padding: 25px;
+
+}
+
+body.calm-mode {
+
+    background: #FDFBF7;
+
+}
+
+body.calm-mode * {
+
+    animation: none !important;
+    transition: none !important;
+
+}
+
+body.calm-mode button:hover {
+
+    transform: none;
+
+}
+
+@media (max-width: 650px) {
+
+    .settings-panel {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .game-panel {
+
+        padding: 16px;
+
+    }
+
+    .apple-grid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        padding: 12px;
+        gap: 8px;
+
+    }
+
+    .apple-card {
+
+        padding: 5px;
+        min-height: 100px;
+
+    }
+
+    .apple-card img {
+
+        height: 65px;
+
+    }
+
+    .stats {
+
+        gap: 8px;
+
+    }
+
+    .stat-card {
+
+        padding: 12px 6px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+}

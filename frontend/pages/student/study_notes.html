@@ -1,0 +1,245 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>MindVerse | Study Notes</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/study_notes.css' %}?v=1">
+
+    <script defer
+            src="{% static 'js/study_notes.js' %}?v=1">
+    </script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="/dashboard/">
+
+        <span class="logo">M</span>
+
+        MindVerse
+
+    </a>
+
+    <nav>
+
+        <a href="/student-dashboard/">
+            Dashboard
+        </a>
+
+        <a href="/dashboard/">
+            Bookshelf
+        </a>
+
+        <button id="calmToggle"
+                type="button"
+                aria-pressed="false">
+
+            Calm Mode
+
+        </button>
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div>
+
+            <small>
+                READ · REVISE · PRACTISE
+            </small>
+
+            <h1>Your Study Notes Library</h1>
+
+            <p>
+                Read simple lessons, explore pictures
+                and revise at your own pace.
+            </p>
+
+            <a class="button"
+               href="#library">
+
+                Explore Notes ↓
+
+            </a>
+
+        </div>
+
+        <div class="hero-art"
+             aria-hidden="true">
+
+            📚
+
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <article>
+            <strong>{{ note_count }}</strong>
+            <p>Study PDFs</p>
+        </article>
+
+        <article>
+            <strong>Offline</strong>
+            <p>Download and learn</p>
+        </article>
+
+        <article>
+            <strong>Printable</strong>
+            <p>Practise anywhere</p>
+        </article>
+
+    </section>
+
+    <section id="library">
+
+        <h2>Choose Your Subject</h2>
+
+        <div class="filters">
+
+            <input type="search"
+                   id="noteSearch"
+                   placeholder="Search study notes..."
+                   aria-label="Search study notes">
+
+            <select id="categoryFilter"
+                    aria-label="Filter subjects">
+
+                <option value="">
+                    All Categories
+                </option>
+
+                {% for category in categories %}
+
+                <option value="{{ category }}">
+                    {{ category }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <p id="searchStatus"
+           aria-live="polite">
+
+            {{ note_count }} study notes
+
+        </p>
+
+        <div class="notes-grid">
+
+            {% for note in notes %}
+
+            <article class="note-card"
+                     data-name="{{ note.title|lower }}"
+                     data-category="{{ note.category }}">
+
+                <div class="note-art">
+
+                    {% if note.image %}
+
+                    <img
+                        src="{% static note.image %}"
+                        alt="{{ note.title }}"
+                        loading="lazy">
+
+                    {% endif %}
+
+                    <span class="fallback"
+                          {% if note.image %}hidden{% endif %}>
+
+                        {{ note.icon }}
+
+                    </span>
+
+                </div>
+
+                <div class="note-content">
+
+                    <small>{{ note.category }}</small>
+
+                    <h3>{{ note.title }}</h3>
+
+                    <p>
+                        Illustrated learning notes
+                        and revision activities.
+                    </p>
+
+                    <div class="metadata">
+
+                        <span>PDF</span>
+
+                        <span>{{ note.language }}</span>
+
+                        <span>{{ note.size }} KB</span>
+
+                    </div>
+
+                    <a class="button read-button"
+
+                       href="{% url 'curriculum:open_study_note' note.slug %}"
+
+                       target="_blank"
+
+                       rel="noopener">
+
+                        Read / Print Notes
+
+                    </a>
+
+                    <a class="download-button"
+
+                       href="{% url 'curriculum:open_study_note' note.slug %}?download=1">
+
+                        ↓ Download PDF
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <p>
+                Study notes are not available yet.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        MindVerse · Inclusive Learning Lab
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>

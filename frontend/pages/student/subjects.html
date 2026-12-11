@@ -1,0 +1,557 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>MindVerse | Learning Universe</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/subjects.css' %}">
+
+    <script defer
+            src="{% static 'js/subjects.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         STUDENT SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="/dashboard/">
+
+            <span class="brand-logo">M</span>
+
+            <span>MindVerse</span>
+
+        </a>
+
+        <p class="sidebar-label">
+            LEARNING SPACE
+        </p>
+
+        <nav aria-label="Student navigation">
+
+            <a href="/dashboard/">
+                🏠 Bookshelf
+            </a>
+
+            <a href="{% url 'curriculum:subjects' %}"
+               class="active"
+               aria-current="page">
+
+                📚 Class and Subjects
+
+            </a>
+
+            <a href="#subjectLibrary">
+                🔍 Explore Subjects
+            </a>
+
+            <button type="button"
+                    id="sidebarCalm">
+
+                🌿 Calm Mode
+
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <p>Learn at your own pace.</p>
+
+            <strong>
+                {{ request.user.username }}
+            </strong>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN LEARNING UNIVERSE
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- TOP NAVIGATION -->
+
+        <header class="topbar">
+
+            <button type="button"
+                    id="menuToggle"
+                    aria-controls="sidebar"
+                    aria-expanded="true"
+                    aria-label="Toggle sidebar">
+
+                ☰
+
+            </button>
+
+            <span class="topbar-title">
+                Learning Universe
+            </span>
+
+            <button type="button"
+                    id="calmToggle"
+                    aria-pressed="false">
+
+                Calm Mode
+
+            </button>
+
+        </header>
+
+
+        <!-- =====================================
+             ANIMATED HERO SECTION
+        ====================================== -->
+
+        <section class="hero">
+
+            <div class="orb orb-one"
+                 aria-hidden="true"></div>
+
+            <div class="orb orb-two"
+                 aria-hidden="true"></div>
+
+            <div class="orb orb-three"
+                 aria-hidden="true"></div>
+
+
+            <!-- TOP FLOATING SUBJECT CARDS -->
+
+            <div class="floating-row">
+
+                {% for subject in featured_subjects|slice:":5" %}
+
+                <a class="floating-card"
+                   href="{% url 'curriculum:subject_detail' subject.slug %}"
+                   aria-label="Explore {{ subject.name }}">
+
+                    <span class="float-image">
+
+                        <span class="image-fallback"
+                              aria-hidden="true">
+
+                            {{ subject.icon }}
+
+                        </span>
+
+                        {% if subject.image %}
+
+                        <img
+                            src="{% static subject.image %}"
+                            alt=""
+                            data-subject-image>
+
+                        {% endif %}
+
+                    </span>
+
+                    <strong>
+                        {{ subject.name }}
+                    </strong>
+
+                    <small>
+                        Explore subject
+                    </small>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- HERO CONTENT -->
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+
+                    INCLUSIVE LEARNING UNIVERSE
+
+                </span>
+
+                <h1>
+                    Start Learning<br>Today.
+                </h1>
+
+                <p>
+
+                    Discover, listen, learn and practise
+                    at your own pace.
+
+                </p>
+
+                <a class="primary-button"
+                   href="#subjectLibrary">
+
+                    Explore {{ subject_count }} Subjects →
+
+                </a>
+
+            </div>
+
+
+            <!-- BOTTOM FLOATING SUBJECT CARDS -->
+
+            <div class="floating-row bottom-row">
+
+                {% for subject in featured_subjects|slice:"5:10" %}
+
+                <a class="floating-card"
+                   href="{% url 'curriculum:subject_detail' subject.slug %}"
+                   aria-label="Explore {{ subject.name }}">
+
+                    <span class="float-image">
+
+                        <span class="image-fallback"
+                              aria-hidden="true">
+
+                            {{ subject.icon }}
+
+                        </span>
+
+                        {% if subject.image %}
+
+                        <img
+                            src="{% static subject.image %}"
+                            alt=""
+                            data-subject-image>
+
+                        {% endif %}
+
+                    </span>
+
+                    <strong>
+                        {{ subject.name }}
+                    </strong>
+
+                    <small>
+                        Explore subject
+                    </small>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             COMPLETE SUBJECT LIBRARY
+        ====================================== -->
+
+        <section class="library"
+                 id="subjectLibrary">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+
+                    YOUR LEARNING JOURNEY
+
+                </span>
+
+                <h2>
+                    Explore all subjects
+                </h2>
+
+                <p>
+
+                    Choose something you would like
+                    to learn today.
+
+                </p>
+
+            </div>
+
+
+            <!-- =====================================
+                 SEARCH AND PREFERENCES
+            ====================================== -->
+
+            <div class="filters">
+
+                <label class="search-field">
+
+                    <span>
+                        Search subjects
+                    </span>
+
+                    <input type="search"
+                           id="subjectSearch"
+                           placeholder="English, animals, colours..."
+                           autocomplete="off">
+
+                </label>
+
+
+                <!-- CLASS PREFERENCE -->
+
+                <label>
+
+                    <span>
+                        Class preference
+                    </span>
+
+                    <select id="classSelect">
+
+                        <option value="">
+                            All classes
+                        </option>
+
+                        {% for item in classes %}
+
+                        <option value="{{ item.id }}">
+
+                            {{ item.name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </label>
+
+
+                <!-- LEARNING LEVEL -->
+
+                <label>
+
+                    <span>
+                        Learning level
+                    </span>
+
+                    <select id="levelSelect">
+
+                        {% for level in levels %}
+
+                        <option value="{{ level.name }}">
+
+                            {{ level.name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </label>
+
+            </div>
+
+
+            <!-- =====================================
+                 CATEGORY FILTERS
+            ====================================== -->
+
+            <div class="category-filters"
+                 aria-label="Filter by category">
+
+                <button type="button"
+                        class="category-button active"
+                        data-category="all"
+                        aria-pressed="true">
+
+                    All Subjects
+
+                </button>
+
+                {% for category in categories %}
+
+                <button type="button"
+                        class="category-button"
+                        data-category="{{ category.slug }}"
+                        aria-pressed="false">
+
+                    {{ category.icon }}
+
+                    {{ category.name }}
+
+                </button>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- SUBJECT COUNT -->
+
+            <p id="resultCount"
+               role="status"
+               aria-live="polite">
+
+                {{ subject_count }} subjects available
+
+            </p>
+
+
+            <!-- =====================================
+                 DYNAMIC SUBJECT GRID
+            ====================================== -->
+
+            <div class="subject-grid"
+                 id="subjectGrid">
+
+                {% for subject in subjects %}
+
+                <article class="subject-card"
+                         id="subject-{{ subject.slug }}"
+                         data-name="{{ subject.name|lower }}"
+                         data-category="{{ subject.category.slug }}">
+
+
+                    <!-- SUBJECT COVER IMAGE -->
+
+                    <div class="subject-image">
+
+                        <span class="image-fallback"
+                              aria-hidden="true">
+
+                            {{ subject.icon }}
+
+                        </span>
+
+                        {% if subject.image %}
+
+                        <img
+                            src="{% static subject.image %}"
+                            alt=""
+                            loading="lazy"
+                            data-subject-image>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- SUBJECT INFORMATION -->
+
+                    <div class="subject-body">
+
+                        <span class="subject-category">
+
+                            {{ subject.category.name }}
+
+                        </span>
+
+                        <h3>
+
+                            {{ subject.name }}
+
+                        </h3>
+
+                        <p>
+
+                            {{ subject.description }}
+
+                        </p>
+
+
+                        <!-- NEW WORKING SUBJECT LINK -->
+
+                        <a class="explore-button"
+                           href="{% url 'curriculum:subject_detail' subject.slug %}"
+                           aria-label="Explore {{ subject.name }}">
+
+                            Explore Subject
+
+                            <span aria-hidden="true">
+                                →
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+                {% empty %}
+
+                <p>
+                    No subjects have been published yet.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- EMPTY SEARCH STATE -->
+
+            <p id="emptyState" hidden>
+
+                No matching subjects.
+                Try another search.
+
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            MindVerse — Inclusive Learning Lab
+
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================
+         LEGACY DIALOG
+         Retained temporarily for compatibility
+         with the existing subjects.js file.
+    ====================================== -->
+
+    <dialog id="subjectDialog">
+
+        <button type="button"
+                id="closeDialog"
+                aria-label="Close">
+
+            ✕
+
+        </button>
+
+        <span class="eyebrow">
+
+            LEARNING SPACE
+
+        </span>
+
+        <h2 id="dialogTitle"></h2>
+
+        <p id="dialogLevel"></p>
+
+        <p>
+
+            Select a subject to open its learning dashboard.
+
+        </p>
+
+    </dialog>
+
+</body>
+</html>

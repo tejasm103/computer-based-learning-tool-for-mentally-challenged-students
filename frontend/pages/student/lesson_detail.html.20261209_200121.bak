@@ -1,0 +1,251 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ lesson.title }} | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/learning.css' %}">
+
+    <script defer
+            src="{% static 'js/learning.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="/dashboard/">
+        <span class="logo">M</span>
+        MindVerse
+    </a>
+
+    <div class="actions">
+
+        <button id="fontToggle"
+                type="button"
+                aria-pressed="false">
+            Aa Large Text
+        </button>
+
+        <button id="calmToggle"
+                type="button"
+                aria-pressed="false">
+            🌿 Calm Mode
+        </button>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <nav class="breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'curriculum:subject_detail' subject.slug %}">
+            {{ subject.name }}
+        </a>
+
+        <span>/</span>
+
+        <a href="{% url 'curriculum:chapter_detail' subject.slug chapter.slug %}">
+            {{ chapter.title }}
+        </a>
+
+        <span>/</span>
+
+        <strong>{{ lesson.title }}</strong>
+
+    </nav>
+
+    <section class="reader-heading">
+
+        <span class="eyebrow">
+
+            LESSON {{ lesson_number }}
+            OF {{ total_lessons }}
+
+        </span>
+
+        <h1>{{ lesson.title }}</h1>
+
+        <p>{{ lesson.learning_objective }}</p>
+
+    </section>
+
+    <div class="reader-toolbar">
+
+        <button class="button primary"
+                id="listenButton"
+                type="button">
+
+            🔊 Listen to Lesson
+
+        </button>
+
+        <button class="button"
+                id="stopVoice"
+                type="button">
+
+            Stop Voice
+
+        </button>
+
+    </div>
+
+    <p id="voiceStatus"
+       role="status"
+       aria-live="polite"></p>
+
+    <section class="reader" id="lessonContent">
+
+        {% for content in contents %}
+
+        <article class="content-block">
+
+            {% if content.image %}
+
+            <img class="lesson-photo"
+                 src="{% static content.image %}"
+                 alt="{{ content.image_alt }}">
+
+            {% endif %}
+
+            {% if content.title %}
+
+            <h2 class="readable">
+                {{ content.title }}
+            </h2>
+
+            {% endif %}
+
+            {% if content.text_english %}
+
+            <div class="lesson-text readable">
+
+                {{ content.text_english|linebreaks }}
+
+            </div>
+
+            {% endif %}
+
+            {% if content.audio_english %}
+
+            <audio controls preload="none">
+
+                <source src="{% static content.audio_english %}">
+
+            </audio>
+
+            {% endif %}
+
+            {% if content.video %}
+
+            <video controls preload="metadata">
+
+                <source src="{% static content.video %}">
+
+            </video>
+
+            {% endif %}
+
+        </article>
+
+        {% empty %}
+
+        <p>Content is not available yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <section class="completion-panel">
+
+        <h2>Finished reading?</h2>
+
+        <p>
+            You can review this lesson whenever you want.
+        </p>
+
+        <form id="completeForm"
+              method="post"
+              action="{% url 'curriculum:complete_lesson' subject.slug chapter.slug lesson.slug %}">
+
+            {% csrf_token %}
+
+            <button class="button success"
+                    id="completeButton"
+                    type="submit"
+                    {% if progress.status == "completed" %}
+                    disabled
+                    {% endif %}>
+
+                {% if progress.status == "completed" %}
+                    ✓ Lesson Completed
+                {% else %}
+                    ✓ Mark Lesson Complete
+                {% endif %}
+
+            </button>
+
+        </form>
+
+        <p id="completionStatus"
+           role="status"
+           aria-live="polite"></p>
+
+    </section>
+
+    <nav class="lesson-navigation"
+         aria-label="Lesson navigation">
+
+        {% if previous_lesson %}
+
+        <a class="button"
+           href="{% url 'curriculum:lesson_detail' subject.slug chapter.slug previous_lesson.slug %}">
+
+            ← Previous Lesson
+
+        </a>
+
+        {% endif %}
+
+        <a class="button"
+           href="{% url 'curriculum:chapter_detail' subject.slug chapter.slug %}">
+
+            All Lessons
+
+        </a>
+
+        {% if next_lesson %}
+
+        <a class="button primary"
+           href="{% url 'curriculum:lesson_detail' subject.slug chapter.slug next_lesson.slug %}">
+
+            Next Lesson →
+
+        </a>
+
+        {% endif %}
+
+    </nav>
+
+</main>
+
+<footer>
+    MindVerse — Inclusive Learning Lab
+</footer>
+
+</body>
+</html>

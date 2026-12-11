@@ -1,0 +1,166 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Lab | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/quiz.css' %}">
+
+    <script defer
+            src="{% static 'js/quiz.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <a class="brand" href="/dashboard/">
+        MindVerse
+    </a>
+
+    <nav>
+
+        <a href="/student-dashboard/">
+            Dashboard
+        </a>
+
+        <a href="/dashboard/">
+            Bookshelf
+        </a>
+
+        <button id="calmToggle">
+            Calm Mode
+        </button>
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div>
+
+            <span class="eyebrow">
+                EXPLORE · THINK · LEARN
+            </span>
+
+            <h1>Interactive Quiz Lab</h1>
+
+            <p>
+                Discover what you know.
+                Learn something new every day.
+            </p>
+
+            <a class="primary" href="#quizLibrary">
+                Explore Quizzes
+            </a>
+
+        </div>
+
+        <div class="hero-art"
+             aria-hidden="true">
+            💡
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <article>
+            <strong>{{ quiz_count }}</strong>
+            <span>Quiz Categories</span>
+        </article>
+
+        <article>
+            <strong>{{ question_count }}</strong>
+            <span>Learning Questions</span>
+        </article>
+
+        <article>
+            <strong>⭐</strong>
+            <span>Earn Stars</span>
+        </article>
+
+    </section>
+
+    <section id="quizLibrary">
+
+        <h2>Choose your quiz</h2>
+
+        <input
+            type="search"
+            id="quizSearch"
+            placeholder="Search quizzes..."
+            aria-label="Search quizzes">
+
+        <p id="searchStatus"
+           role="status"></p>
+
+        <div class="quiz-grid">
+
+            {% for quiz in quizzes %}
+
+            <article class="quiz-card"
+                     data-name="{{ quiz.title|lower }}">
+
+                <div class="quiz-art">
+                    {{ quiz.icon }}
+                </div>
+
+                <div class="quiz-content">
+
+                    <span class="eyebrow">
+                        INTERACTIVE LEARNING
+                    </span>
+
+                    <h3>{{ quiz.title }}</h3>
+
+                    <p>{{ quiz.description }}</p>
+
+                    <p>
+                        {{ quiz.question_count }} Questions
+                    </p>
+
+                    <a class="primary"
+                       href="{% url 'curriculum:quiz_player' quiz.slug %}">
+
+                        Start Quiz →
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <p>No quizzes are available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    MindVerse — Inclusive Learning Lab
+</footer>
+
+</body>
+</html>

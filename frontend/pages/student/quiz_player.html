@@ -1,0 +1,219 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ quiz.title }} | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/quiz.css' %}">
+
+    <script defer
+            src="{% static 'js/quiz.js' %}">
+    </script>
+
+</head>
+
+<body
+    data-check-url="{% url 'curriculum:quiz_check_answer' quiz.slug %}"
+    data-submit-url="{% url 'curriculum:quiz_submit' quiz.slug %}"
+    data-static="{% static '' %}">
+
+<header class="header">
+
+    <a class="brand" href="/quizzes/">
+        ← All Quizzes
+    </a>
+
+    <button id="calmToggle">
+        Calm Mode
+    </button>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div>
+
+            <span class="eyebrow">
+                INTERACTIVE QUIZ
+            </span>
+
+            <h1>{{ quiz.title }}</h1>
+
+            <p>
+                Take your time and choose an answer.
+            </p>
+
+        </div>
+
+        <div class="hero-art"
+             aria-hidden="true">
+
+            {{ quiz.icon }}
+
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <article>
+
+            <strong id="progressText">
+                0 / {{ question_count }}
+            </strong>
+
+            <span>Progress</span>
+
+        </article>
+
+        <article>
+
+            <strong id="scoreText">0</strong>
+
+            <span>Correct First Attempts</span>
+
+        </article>
+
+        <article>
+
+            <strong>⭐</strong>
+
+            <span>Keep Learning</span>
+
+        </article>
+
+    </section>
+
+    <progress id="quizProgress"
+              value="0"
+              max="{{ question_count }}">
+    </progress>
+
+    <section class="player"
+             id="quizPlayer">
+
+        {% csrf_token %}
+
+        <span id="questionNumber"
+              class="eyebrow">
+        </span>
+
+        <div id="passage"
+             class="passage"
+             hidden>
+        </div>
+
+        <img id="questionImage"
+             class="question-image"
+             alt="Question illustration"
+             hidden>
+
+        <h2 id="questionText"
+            tabindex="-1">
+            Loading question...
+        </h2>
+
+        <button id="listenButton"
+                class="secondary">
+
+            🔊 Listen to Question
+
+        </button>
+
+        <div id="answerOptions"
+             class="answer-grid">
+        </div>
+
+        <p id="feedback"
+           role="status"
+           aria-live="polite">
+        </p>
+
+        <div class="controls">
+
+            <button id="restartButton"
+                    class="secondary">
+
+                Restart
+
+            </button>
+
+            <button id="nextButton"
+                    class="primary"
+                    disabled>
+
+                Next Question →
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <section id="resultPanel"
+             class="player result-panel"
+             hidden>
+
+        <div class="result-icon">🏆</div>
+
+        <h1>Quiz Completed!</h1>
+
+        <p id="resultStars"></p>
+
+        <h2 id="resultScore"></h2>
+
+        <p id="resultPercentage"></p>
+
+        <p id="resultXP"></p>
+        <div class="quiz-save-status"
+     id="quizSaveStatus"
+     role="status"
+     aria-live="polite">
+</div>
+
+        <p>
+            Every attempt helps you learn.
+        </p>
+
+        <div class="controls">
+
+            <a href="/quizzes/"
+               class="secondary">
+
+                All Quizzes
+
+            </a>
+
+            <button id="playAgain"
+                    class="primary">
+
+                Practise Again
+
+            </button>
+
+        </div>
+
+    </section>
+
+    {{ questions|json_script:"quizData" }}
+
+</main>
+
+<footer>
+    MindVerse — Learn at your own pace
+</footer>
+
+</body>
+</html>

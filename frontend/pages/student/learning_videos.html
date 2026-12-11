@@ -1,0 +1,316 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MindVerse | Learning Cinema</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/learning_videos.css' %}?v=2">
+
+    <script defer
+            src="{% static 'js/learning_videos.js' %}?v=1">
+    
+    </script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="/dashboard/" class="brand">
+
+        <span class="brand-logo">M</span>
+
+        <span>
+            MindVerse
+            <small>Inclusive Learning Lab</small>
+        </span>
+
+    </a>
+
+    <div class="top-actions">
+
+        <a href="/student-dashboard/"
+           class="soft-button">
+            Dashboard
+        </a>
+
+        <button type="button"
+                id="calmToggle"
+                class="soft-button"
+                aria-pressed="false">
+            🌿 Calm Mode
+        </button>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div>
+
+            <span class="eyebrow">
+                MINDVERSE VIDEO LEARNING
+            </span>
+
+            <h1>Learning Cinema</h1>
+
+            <p>
+                Watch, listen and discover new things
+                at your own pace.
+            </p>
+
+            <a href="#video-library"
+               class="primary-button">
+                Explore Videos ↓
+            </a>
+
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+            <div class="film-card film-one">▶</div>
+            <div class="film-card film-two">🎬</div>
+            <div class="film-card film-three">✦</div>
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <article class="stat-card stat-pink">
+
+            <span>🎬</span>
+            <strong>{{ total_videos }}</strong>
+            <p>Total Videos</p>
+
+        </article>
+
+        <article class="stat-card stat-yellow">
+
+            <span>📺</span>
+            <strong>{{ regular_count }}</strong>
+            <p>Video Lessons</p>
+
+        </article>
+
+        <article class="stat-card stat-rose">
+
+            <span>⚡</span>
+            <strong>{{ shorts_count }}</strong>
+            <p>Quick Learning Shorts</p>
+
+        </article>
+
+    </section>
+
+    <!-- VIDEO PLAYER -->
+
+    <section id="playerSection"
+             class="player-section soft-card">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">WATCH AND LEARN</span>
+                <h2 id="playerTitle">Choose a video</h2>
+            </div>
+
+            <button type="button"
+                    id="closePlayer"
+                    class="soft-button"
+                    hidden>
+                Close Video
+            </button>
+
+        </div>
+
+        <div id="playerArea" class="player-area">
+
+            <div id="playerPlaceholder"
+                 class="player-placeholder">
+
+                <span aria-hidden="true">▶</span>
+
+                <h2>Your learning cinema</h2>
+
+                <p>
+                    Select a video from the library below.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="player-footer">
+
+            <p id="playerStatus" aria-live="polite">
+                Videos require an internet connection.
+            </p>
+
+            <a id="externalLink"
+               class="primary-button"
+               target="_blank"
+               rel="noopener noreferrer"
+               hidden>
+                Watch on YouTube ↗
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- VIDEO LIBRARY -->
+
+    <section id="video-library">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    EXPLORE THE COLLECTION
+                </span>
+
+                <h2>Video Library</h2>
+
+            </div>
+
+            <span id="resultCount"
+                  aria-live="polite">
+                {{ total_videos }} videos
+            </span>
+
+        </div>
+
+        <div class="search-panel">
+
+            <label for="videoSearch">
+                Search videos
+            </label>
+
+            <input type="search"
+                   id="videoSearch"
+                   placeholder="Search video lessons or shorts...">
+
+        </div>
+
+        <div class="filters"
+             aria-label="Video categories">
+
+            <button type="button"
+                    class="filter-button active"
+                    data-filter="all"
+                    aria-pressed="true">
+                All Videos
+            </button>
+
+            <button type="button"
+                    class="filter-button"
+                    data-filter="video"
+                    aria-pressed="false">
+                📺 Video Lessons
+            </button>
+
+            <button type="button"
+                    class="filter-button"
+                    data-filter="short"
+                    aria-pressed="false">
+                ⚡ Shorts
+            </button>
+
+        </div>
+
+        <div class="video-grid">
+
+            {% for video in videos %}
+
+            <article class="video-card"
+                     data-category="{{ video.category }}"
+                     data-title="{{ video.title|lower }}">
+
+                <button type="button"
+                        class="thumbnail-button play-video"
+                        data-id="{{ video.id }}"
+                        data-title="{{ video.title }}"
+                        data-category="{{ video.category }}"
+                        data-url="{{ video.url }}"
+                        aria-label="Play {{ video.title }}">
+
+                    <img src="{{ video.thumbnail }}"
+                         alt=""
+                         loading="lazy">
+
+                    <span class="play-icon"
+                          aria-hidden="true">
+                        ▶
+                    </span>
+
+                    <span class="video-label">
+                        {{ video.label }}
+                    </span>
+
+                </button>
+
+                <div class="video-information">
+
+                    <small>{{ video.label }}</small>
+
+                    <h3>{{ video.title }}</h3>
+
+                    <p>Watch, listen and learn.</p>
+
+                    <button type="button"
+                            class="primary-button play-video"
+                            data-id="{{ video.id }}"
+                            data-title="{{ video.title }}"
+                            data-category="{{ video.category }}"
+                            data-url="{{ video.url }}">
+
+                        Watch Video →
+
+                    </button>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        <div id="emptyState"
+             class="soft-card empty-state"
+             hidden>
+
+            <h3>No videos found</h3>
+
+            <p>Try another search or category.</p>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        MindVerse · Inclusive Learning Lab
+
+    </footer>
+
+</main>
+
+</body>
+</html>

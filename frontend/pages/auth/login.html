@@ -1,0 +1,116 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/auth.css' %}">
+</head>
+
+<body class="library-auth">
+   
+    <main class="library-window">
+
+        <header class="library-header">
+
+            <a href="{% url 'home' %}" class="library-logo">
+                <span>Mind</span>Verse
+            </a>
+
+            <div class="header-actions">
+
+                <span>Don't have an account?</span>
+
+                <a href="{% url 'accounts:register' %}"
+                   class="signup-button">
+                    Sign Up
+                </a>
+
+            </div>
+
+        </header>
+
+        <section class="library-content">
+
+            <div class="login-section">
+
+                <h1>Log in</h1>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                        <div class="login-error" role="alert">
+                            {{ form.non_field_errors }}
+                            {{ form.username.errors }}
+                            {{ form.password.errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="input-group">
+
+                        <label for="id_username">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            id="id_username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="id_password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="id_password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                    </div>
+
+                    <button type="submit"
+                            class="login-button">
+                        Log In
+                    </button>
+
+                </form>
+
+                <p class="login-caption">
+                    Inclusive Learning Lab
+                </p>
+
+            </div>
+
+          <div class="illustration-section">
+
+    <img
+        src="{% static 'assets/images/mindverse-books.png' %}"
+        alt="Stack of colourful books"
+        class="books-illustration"
+    >
+
+</div>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MindVerse | Your Study Room</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/bookshelf.css' %}">
+<script defer src="{% static 'js/three/bookshelf.js' %}?v=4"></script>
+</head>
+<body>
+
+<header class="header">
+    <a href="/dashboard/" class="brand">
+        <span class="brand-icon">M</span>
+        <span>MindVerse</span>
+    </a>
+
+    <div class="header-actions">
+        <span class="username">
+            {{ request.user.username }}
+        </span>
+
+        <button id="motionToggle"
+                type="button"
+                aria-pressed="false">
+            Reduce motion
+        </button>
+    </div>
+</header>
+
+<main class="study-room">
+
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+    <div class="orb orb-three" aria-hidden="true"></div>
+
+    <section class="heading">
+        <p>MINDVERSE INCLUSIVE LEARNING LAB</p>
+        <h1>Your study room</h1>
+    </section>
+
+    <section class="shelf-stage"
+             id="shelfStage"
+             aria-label="Interactive bookshelf">
+
+        <div class="ambient-shadow"></div>
+        <div class="shelf-platform"></div>
+
+        <div class="bookshelf"
+             id="bookshelf">
+        </div>
+
+    </section>
+
+    <section class="controls">
+
+        <button class="arrow"
+                id="prev"
+                type="button"
+                aria-label="Previous book">
+            &#8592;
+        </button>
+
+        <div class="book-information"
+             aria-live="polite">
+
+            <p id="counter"></p>
+            <h2 id="bookTitle"></h2>
+            <p id="description"></p>
+
+            <button class="open-button"
+                    id="openBook"
+                    type="button">
+                Open activity
+            </button>
+
+        </div>
+
+        <button class="arrow"
+                id="next"
+                type="button"
+                aria-label="Next book">
+            &#8594;
+        </button>
+
+    </section>
+
+    <nav id="bookNavigation"
+         class="book-navigation"
+         aria-label="Select learning activity">
+    </nav>
+
+    <p class="instructions">
+        Scroll, swipe, tap a book or use the arrows.
+    </p>
+
+    <p id="message" role="status"></p>
+
+    <noscript>
+        Please enable JavaScript to use the bookshelf.
+    </noscript>
+
+</main>
+
+</body>
+</html>

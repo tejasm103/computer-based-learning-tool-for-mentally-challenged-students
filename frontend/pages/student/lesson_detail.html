@@ -1,0 +1,921 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="{% if subject.slug == 'kannada' %}kn{% elif subject.slug == 'hindi' %}hi{% else %}en{% endif %}">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ lesson.title }} | MindVerse</title>
+
+    <!-- CSS FILES -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/book_reader.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/realistic_book.css' %}">
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script defer
+            src="{% static 'js/book_reader.js' %}">
+    </script>
+
+    <script defer
+            src="{% static 'js/multilingual_voice.js' %}">
+    </script>
+
+    <script defer
+            src="{% static 'js/realistic_book.js' %}">
+    </script>
+
+    <style>
+
+        .kannada-text {
+            font-family:
+                "Noto Sans Kannada",
+                "Tunga",
+                "Nirmala UI",
+                sans-serif;
+
+            font-size: 21px;
+            line-height: 1.9;
+            overflow-wrap: break-word;
+        }
+
+        .hindi-text {
+            font-family:
+                "Noto Sans Devanagari",
+                "Mangal",
+                "Nirmala UI",
+                sans-serif;
+
+            font-size: 21px;
+            line-height: 1.9;
+            overflow-wrap: break-word;
+        }
+
+        .large-text .kannada-text,
+        .large-text .hindi-text {
+            font-size: 28px;
+        }
+
+        .reading-mode .kannada-text,
+        .reading-mode .hindi-text {
+            letter-spacing: normal;
+            word-spacing: normal;
+            line-height: 2;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ======================================
+     HEADER
+======================================= -->
+
+<header class="topbar">
+
+    <a href="/dashboard/" class="brand">
+
+        MindVerse
+
+        <small>Inclusive Learning Lab</small>
+
+    </a>
+
+    <div class="toolbar">
+
+        <button type="button"
+                id="fontToggle"
+                aria-pressed="false">
+
+            Aa Large Text
+
+        </button>
+
+        <button type="button"
+                id="readingToggle"
+                aria-pressed="false">
+
+            Reading Mode
+
+        </button>
+
+        <button type="button"
+                id="calmToggle"
+                aria-pressed="false">
+
+            Calm Mode
+
+        </button>
+
+        <button type="button"
+                id="fullscreenToggle">
+
+            Full Screen
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ======================================
+     MAIN LEARNING ROOM
+======================================= -->
+
+<main class="learning-room">
+
+
+    <!-- BREADCRUMB -->
+
+    <nav class="breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'curriculum:subjects' %}">
+
+            Subjects
+
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <a href="{% url 'curriculum:subject_detail' subject.slug %}">
+
+            {{ subject.name }}
+
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <a href="{% url 'curriculum:chapter_detail' subject.slug chapter.slug %}">
+
+            {{ chapter.title }}
+
+        </a>
+
+    </nav>
+
+
+    <!-- ==================================
+         LESSON HEADING
+    =================================== -->
+
+    <section class="lesson-heading">
+
+        <span class="eyebrow">
+
+            {% if subject.slug == "kannada" %}
+
+                ಕನ್ನಡ ಕಲಿಕಾ ಪುಸ್ತಕ
+
+            {% elif subject.slug == "hindi" %}
+
+                हिंदी शिक्षण पुस्तक
+
+            {% else %}
+
+                INTERACTIVE LEARNING BOOK
+
+            {% endif %}
+
+        </span>
+
+        <h1>{{ lesson.title }}</h1>
+
+        {% if lesson.learning_objective %}
+
+            <p lang="en">
+
+                {{ lesson.learning_objective }}
+
+            </p>
+
+        {% endif %}
+
+        <span class="lesson-counter">
+
+            Lesson {{ lesson_number }}
+            of {{ total_lessons }}
+
+        </span>
+
+    </section>
+
+
+    <!-- ==================================
+         REALISTIC ANIMATED BOOK
+    =================================== -->
+
+    <section class="book-stage"
+             id="bookStage"
+             aria-label="Interactive learning book">
+
+        <div class="book">
+
+
+            <!-- ==========================
+                 LEFT BOOK PAGE
+            =========================== -->
+
+            <article class="book-page left-page">
+
+                <span class="page-label">
+
+                    {% if subject.slug == "kannada" %}
+
+                        ನೋಡಿ ಮತ್ತು ಕಲಿಯಿರಿ
+
+                    {% elif subject.slug == "hindi" %}
+
+                        देखें और सीखें
+
+                    {% else %}
+
+                        LOOK &amp; LEARN
+
+                    {% endif %}
+
+                </span>
+
+
+                <!-- LESSON PHOTOGRAPH -->
+
+                {% if lesson.thumbnail %}
+
+                    <img
+                        class="lesson-picture"
+                        src="{% static lesson.thumbnail %}"
+                        alt="{{ lesson.title }}"
+                        decoding="async"
+                    >
+
+                {% else %}
+
+                    <div class="picture-placeholder"
+                         aria-hidden="true">
+
+                        {% if subject.slug == "kannada" %}
+
+                            ಅ
+
+                        {% elif subject.slug == "hindi" %}
+
+                            अ
+
+                        {% elif subject.slug == "mathematics" %}
+
+                            123
+
+                        {% else %}
+
+                            📖
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- LESSON TITLE -->
+
+                <h2>{{ lesson.title }}</h2>
+
+                <p>{{ subject.name }}</p>
+
+                <span class="page-number">
+
+                    {{ lesson_number }}
+
+                </span>
+
+            </article>
+
+
+            <!-- ==========================
+                 RIGHT BOOK PAGE
+            =========================== -->
+
+            <article class="book-page right-page">
+
+                <span class="page-label">
+
+                    {% if subject.slug == "kannada" %}
+
+                        ಓದಿ ಮತ್ತು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ
+
+                    {% elif subject.slug == "hindi" %}
+
+                        पढ़ें और समझें
+
+                    {% else %}
+
+                        READ &amp; UNDERSTAND
+
+                    {% endif %}
+
+                </span>
+
+
+                <!-- LESSON CONTENT -->
+
+                <div id="lessonContent">
+
+                    {% for content in contents %}
+
+                        <section class="content-block">
+
+                            {% if content.title %}
+
+                                <h2 class="readable">
+
+                                    {{ content.title }}
+
+                                </h2>
+
+                            {% endif %}
+
+
+                            <!-- ==================
+                                 KANNADA CONTENT
+                            =================== -->
+
+                            {% if subject.slug == "kannada" and content.text_kannada %}
+
+                                <div class="readable kannada-text"
+                                     lang="kn">
+
+                                    {{ content.text_kannada|linebreaks }}
+
+                                </div>
+
+
+                            <!-- ==================
+                                 HINDI CONTENT
+                            =================== -->
+
+                            {% elif subject.slug == "hindi" and content.text_hindi %}
+
+                                <div class="readable hindi-text"
+                                     lang="hi">
+
+                                    {{ content.text_hindi|linebreaks }}
+
+                                </div>
+
+
+                            <!-- ==================
+                                 ENGLISH CONTENT
+                            =================== -->
+
+                            {% elif content.text_english %}
+
+                                <div class="readable"
+                                     lang="en">
+
+                                    {{ content.text_english|linebreaks }}
+
+                                </div>
+
+
+                            <!-- FALLBACK CONTENT -->
+
+                            {% elif content.text_kannada %}
+
+                                <div class="readable kannada-text"
+                                     lang="kn">
+
+                                    {{ content.text_kannada|linebreaks }}
+
+                                </div>
+
+                            {% elif content.text_hindi %}
+
+                                <div class="readable hindi-text"
+                                     lang="hi">
+
+                                    {{ content.text_hindi|linebreaks }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- ==================
+                                 ADDITIONAL IMAGE
+                            =================== -->
+
+                            {% if content.image and content.image != lesson.thumbnail %}
+
+                                <img
+                                    class="content-image"
+                                    src="{% static content.image %}"
+                                    alt="{{ content.image_alt|default:lesson.title }}"
+                                    loading="lazy"
+                                >
+
+                            {% endif %}
+
+
+                            <!-- ==================
+                                 HIDDEN KANNADA AUDIO
+                            =================== -->
+
+                            {% if content.audio_kannada %}
+
+                                <audio
+                                    class="local-kannada-audio"
+                                    preload="none"
+                                    hidden
+                                    src="{% static content.audio_kannada %}">
+                                </audio>
+
+                            {% endif %}
+
+
+                            <!-- ==================
+                                 HIDDEN ENGLISH AUDIO
+                            =================== -->
+
+                            {% if content.audio_english %}
+
+                                <audio
+                                    class="local-english-audio"
+                                    preload="none"
+                                    hidden
+                                    src="{% static content.audio_english %}">
+                                </audio>
+
+                            {% endif %}
+
+
+                            <!-- ==================
+                                 HIDDEN HINDI AUDIO
+                            =================== -->
+
+                            {% if content.audio_hindi %}
+
+                                <audio
+                                    class="local-hindi-audio"
+                                    preload="none"
+                                    hidden
+                                    src="{% static content.audio_hindi %}">
+                                </audio>
+
+                            {% endif %}
+
+
+                            <!-- ==================
+                                 LESSON VIDEO
+                            =================== -->
+
+                            {% if content.video %}
+
+                                <video controls
+                                       preload="metadata"
+                                       playsinline>
+
+                                    <source
+                                        src="{% static content.video %}"
+                                    >
+
+                                    Your browser does not
+                                    support video playback.
+
+                                </video>
+
+                            {% endif %}
+
+                        </section>
+
+                    {% empty %}
+
+                        <section class="content-block">
+
+                            <h2>Coming Soon</h2>
+
+                            <p>
+
+                                Learning content is not
+                                available for this lesson yet.
+
+                            </p>
+
+                        </section>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- ==========================
+                     MULTILINGUAL VOICE LAB
+                =========================== -->
+
+                <section class="voice-lab"
+                         aria-labelledby="voiceLabTitle">
+
+                    <div class="voice-lab-heading">
+
+                        <span class="voice-icon"
+                              aria-hidden="true">
+
+                            🔊
+
+                        </span>
+
+                        <div>
+
+                            <h3 id="voiceLabTitle">
+
+                                Voice Learning Lab
+
+                            </h3>
+
+                            <p>
+
+                                Listen, understand and repeat.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ==================
+                         LANGUAGE SELECTOR
+                    =================== -->
+
+                    <label for="voiceLanguage">
+
+                        Select Language
+
+                    </label>
+
+                    <select id="voiceLanguage">
+
+                        <option value="en-IN"
+                            {% if subject.slug != "kannada" and subject.slug != "hindi" %}
+                                selected
+                            {% endif %}>
+
+                            English
+
+                        </option>
+
+                        <option value="kn-IN"
+                                lang="kn"
+                            {% if subject.slug == "kannada" %}
+                                selected
+                            {% endif %}>
+
+                            ಕನ್ನಡ — Kannada
+
+                        </option>
+
+                        <option value="hi-IN"
+                                lang="hi"
+                            {% if subject.slug == "hindi" %}
+                                selected
+                            {% endif %}>
+
+                            हिन्दी — Hindi
+
+                        </option>
+
+                    </select>
+
+
+                    <!-- ==================
+                         READING SPEED
+                    =================== -->
+
+                    <label for="voiceSpeed">
+
+                        Reading Speed
+
+                    </label>
+
+                    <select id="voiceSpeed">
+
+                        <option value="0.6">
+
+                            Slow — 0.6×
+
+                        </option>
+
+                        <option value="0.8" selected>
+
+                            Normal — 0.8×
+
+                        </option>
+
+                        <option value="1">
+
+                            Standard — 1×
+
+                        </option>
+
+                    </select>
+
+
+                    <!-- ==================
+                         UNIFIED VOICE CONTROLS
+                    =================== -->
+
+                    <div class="voice-action-grid">
+
+                        <button type="button"
+                                id="voicePlay">
+
+                            ▶ Listen
+
+                        </button>
+
+                        <button type="button"
+                                id="voicePause"
+                                disabled>
+
+                            ⏸ Pause
+
+                        </button>
+
+                        <button type="button"
+                                id="voiceResume"
+                                disabled>
+
+                            ▶ Resume
+
+                        </button>
+
+                        <button type="button"
+                                id="voiceStop"
+                                disabled>
+
+                            ■ Stop
+
+                        </button>
+
+                        <button type="button"
+                                id="voiceRepeat">
+
+                            ↻ Repeat Pronunciation
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- ==================
+                         VOICE STATUS
+                    =================== -->
+
+                    <p id="voiceStatus"
+                       role="status"
+                       aria-live="polite">
+
+                        Ready to listen.
+
+                    </p>
+
+
+                    <!-- ==================
+                         MULTILINGUAL TEXT DATA
+                    =================== -->
+
+                    <div id="multilingualContent"
+                         hidden>
+
+                        {% for content in contents %}
+
+                            {% if content.text_english %}
+
+                                <div data-language="en-IN"
+                                     lang="en">
+
+                                    {% if subject.slug != "kannada" and subject.slug != "hindi" %}
+
+                                        {{ content.title }}
+
+                                    {% endif %}
+
+                                    {{ content.text_english }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if content.text_kannada %}
+
+                                <div data-language="kn-IN"
+                                     lang="kn">
+
+                                    {{ content.text_kannada }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if content.text_hindi %}
+
+                                <div data-language="hi-IN"
+                                     lang="hi">
+
+                                    {{ content.text_hindi }}
+
+                                </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ==================
+                         LEGACY JS COMPATIBILITY
+                    =================== -->
+
+                    <div hidden aria-hidden="true">
+
+                        <button type="button"
+                                id="listenButton"
+                                tabindex="-1">
+
+                            Listen
+
+                        </button>
+
+                        <button type="button"
+                                id="stopVoice"
+                                tabindex="-1">
+
+                            Stop
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         LESSON COMPLETION
+    =================================== -->
+
+    <section class="completion-panel">
+
+        <form id="completeForm"
+              method="post"
+              action="{% url 'curriculum:complete_lesson' subject.slug chapter.slug lesson.slug %}">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    id="completeButton"
+                    class="complete-button"
+                    {% if progress.status == 'completed' %}
+                        disabled
+                    {% endif %}>
+
+                {% if progress.status == 'completed' %}
+
+                    ✓ Lesson Completed
+
+                {% else %}
+
+                    ✓ Mark Lesson Complete
+
+                {% endif %}
+
+            </button>
+
+        </form>
+
+        <p id="completionStatus"
+           role="status"
+           aria-live="polite">
+
+            {% if progress.status == 'completed' %}
+
+                Your learning progress has been saved.
+
+            {% endif %}
+
+        </p>
+
+    </section>
+
+
+    <!-- ==================================
+         LESSON NAVIGATION
+    =================================== -->
+
+    <nav class="book-navigation"
+         aria-label="Lesson navigation">
+
+
+        <!-- PREVIOUS LESSON -->
+
+        {% if previous_lesson %}
+
+            <a id="previousLesson"
+               class="nav-button"
+               href="{% url 'curriculum:lesson_detail' subject.slug chapter.slug previous_lesson.slug %}">
+
+                ← Previous
+
+            </a>
+
+        {% else %}
+
+            <span class="nav-button disabled"
+                  aria-disabled="true">
+
+                ← Previous
+
+            </span>
+
+        {% endif %}
+
+
+        <!-- ALL LESSONS -->
+
+        <a class="nav-button"
+           href="{% url 'curriculum:chapter_detail' subject.slug chapter.slug %}">
+
+            📚 All Lessons
+
+        </a>
+
+
+        <!-- NEXT LESSON -->
+
+        {% if next_lesson %}
+
+            <a id="nextLesson"
+               class="nav-button next-button"
+               href="{% url 'curriculum:lesson_detail' subject.slug chapter.slug next_lesson.slug %}">
+
+                Next →
+
+            </a>
+
+        {% else %}
+
+            <span class="nav-button disabled"
+                  aria-disabled="true">
+
+                Next →
+
+            </span>
+
+        {% endif %}
+
+    </nav>
+
+</main>
+
+
+<!-- ======================================
+     FOOTER
+======================================= -->
+
+<footer>
+
+    MindVerse — Inclusive Learning Lab
+
+    <br>
+
+    Learn at your own pace.
+
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,302 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ lesson.title }} | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/book_reader.css' %}">
+
+    <script defer
+            src="{% static 'js/book_reader.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="/dashboard/" class="brand">
+        MindVerse
+        <small>Inclusive Learning Lab</small>
+    </a>
+
+    <div class="toolbar">
+
+        <button id="fontToggle"
+                aria-pressed="false">
+            Aa Large Text
+        </button>
+
+        <button id="readingToggle"
+                aria-pressed="false">
+            Reading Mode
+        </button>
+
+        <button id="calmToggle"
+                aria-pressed="false">
+            Calm Mode
+        </button>
+
+        <button id="fullscreenToggle">
+            Full Screen
+        </button>
+
+    </div>
+
+</header>
+
+<main class="learning-room">
+
+    <nav class="breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'curriculum:subjects' %}">
+            Subjects
+        </a>
+
+        <span> / </span>
+
+        <a href="{% url 'curriculum:subject_detail' subject.slug %}">
+            {{ subject.name }}
+        </a>
+
+        <span> / </span>
+
+        <a href="{% url 'curriculum:chapter_detail' subject.slug chapter.slug %}">
+            {{ chapter.title }}
+        </a>
+
+    </nav>
+
+    <section class="lesson-heading">
+
+        <span class="eyebrow">
+            INTERACTIVE LEARNING BOOK
+        </span>
+
+        <h1>{{ lesson.title }}</h1>
+
+        <p>
+            {{ lesson.learning_objective }}
+        </p>
+
+        <span class="lesson-counter">
+            Lesson {{ lesson_number }}
+            of {{ total_lessons }}
+        </span>
+
+    </section>
+
+    <section class="book-stage"
+             id="bookStage">
+
+        <div class="book">
+
+            <article class="book-page left-page">
+
+                <span class="page-label">
+                    LOOK & LEARN
+                </span>
+
+                {% if lesson.thumbnail %}
+
+                    <img class="lesson-picture"
+                         src="{% static lesson.thumbnail %}"
+                         alt="{{ lesson.title }}">
+
+                {% else %}
+
+                    <div class="picture-placeholder">
+                        📖
+                    </div>
+
+                {% endif %}
+
+                <h2>{{ lesson.title }}</h2>
+
+                <p>{{ subject.name }}</p>
+
+                <span class="page-number">
+                    {{ lesson_number }}
+                </span>
+
+            </article>
+
+            <article class="book-page right-page">
+
+                <span class="page-label">
+                    READ & UNDERSTAND
+                </span>
+
+                <div id="lessonContent">
+
+                    {% for content in contents %}
+
+                        <section class="content-block">
+
+                            {% if content.title %}
+                                <h2 class="readable">
+                                    {{ content.title }}
+                                </h2>
+                            {% endif %}
+
+                            <div class="readable">
+                                {{ content.text_english|linebreaks }}
+                            </div>
+
+                            {% if content.image and content.image != lesson.thumbnail %}
+
+                                <img class="content-image"
+                                     src="{% static content.image %}"
+                                     alt="{{ content.image_alt }}">
+
+                            {% endif %}
+
+                            {% if content.audio_english %}
+
+                                <audio controls preload="none">
+                                    <source src="{% static content.audio_english %}">
+                                </audio>
+
+                            {% endif %}
+
+                            {% if content.video %}
+
+                                <video controls preload="metadata">
+                                    <source src="{% static content.video %}">
+                                </video>
+
+                            {% endif %}
+
+                        </section>
+
+                    {% empty %}
+
+                        <p>
+                            Learning content is not
+                            available yet.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="voice-controls">
+
+                    <button id="listenButton"
+                            class="purple-button">
+                        🔊 Listen
+                    </button>
+
+                    <button id="stopVoice">
+                        Stop
+                    </button>
+
+                </div>
+
+                <p id="voiceStatus"
+                   role="status"></p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="completion-panel">
+
+        <form id="completeForm"
+              method="post"
+              action="{% url 'curriculum:complete_lesson' subject.slug chapter.slug lesson.slug %}">
+
+            {% csrf_token %}
+
+            <button id="completeButton"
+                    class="complete-button"
+                    {% if progress.status == 'completed' %}
+                        disabled
+                    {% endif %}>
+
+                {% if progress.status == 'completed' %}
+                    ✓ Lesson Completed
+                {% else %}
+                    ✓ Mark Lesson Complete
+                {% endif %}
+
+            </button>
+
+        </form>
+
+        <p id="completionStatus"
+           role="status"></p>
+
+    </section>
+
+    <nav class="book-navigation"
+         aria-label="Lesson navigation">
+
+        {% if previous_lesson %}
+
+            <a id="previousLesson"
+               class="nav-button"
+               href="{% url 'curriculum:lesson_detail' subject.slug chapter.slug previous_lesson.slug %}">
+
+                ← Previous
+
+            </a>
+
+        {% else %}
+
+            <span class="nav-button disabled">
+                ← Previous
+            </span>
+
+        {% endif %}
+
+        <a class="nav-button"
+           href="{% url 'curriculum:chapter_detail' subject.slug chapter.slug %}">
+
+            All Lessons
+
+        </a>
+
+        {% if next_lesson %}
+
+            <a id="nextLesson"
+               class="nav-button next-button"
+               href="{% url 'curriculum:lesson_detail' subject.slug chapter.slug next_lesson.slug %}">
+
+                Next →
+
+            </a>
+
+        {% else %}
+
+            <span class="nav-button disabled">
+                Next →
+            </span>
+
+        {% endif %}
+
+    </nav>
+
+</main>
+
+<footer>
+    MindVerse · Learn at your own pace
+</footer>
+
+</body>
+
+</html>

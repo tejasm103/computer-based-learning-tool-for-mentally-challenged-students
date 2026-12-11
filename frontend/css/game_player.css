@@ -1,0 +1,270 @@
+
+:root {
+    --cream: #EBE9E1;
+    --orange: #E43D12;
+    --rose: #D6536D;
+    --pink: #FFA2B6;
+    --yellow: #EFB11D;
+    --text: #382F29;
+    --shadow:
+        8px 8px 18px #382f2920,
+        inset 3px 3px 8px #ffffff80,
+        inset -4px -4px 9px #382f2915;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+a {
+    color: #9d290e;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main {
+    width: min(1100px, 94%);
+    margin: auto;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: var(--pink);
+    padding: 25px;
+    border-radius: 35px;
+    box-shadow: var(--shadow);
+}
+
+.cover {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 25px;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    margin: 10px 0;
+}
+
+.levels,
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+button {
+    border: 0;
+    border-radius: 18px;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text);
+    background: #fff9ed;
+    box-shadow: var(--shadow);
+    transition: transform .2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+button:focus-visible {
+    outline: 4px solid #245c99;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+.level small {
+    display: block;
+    margin-top: 8px;
+}
+
+.level.active {
+    background: #b8320f;
+    color: white;
+}
+
+.stats article {
+    padding: 20px;
+    border-radius: 25px;
+    background: var(--yellow);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.stats article:nth-child(2) {
+    background: var(--pink);
+}
+
+.stats article:nth-child(3) {
+    background: #BDEBD0;
+}
+
+progress {
+    width: 100%;
+    height: 18px;
+    accent-color: #398457;
+}
+
+.game-panel {
+    margin: 25px 0;
+    padding: 30px;
+    border-radius: 35px;
+    background: #fffaf1;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+#question {
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+.options,
+.activity {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.option {
+    min-width: 130px;
+    max-width: 220px;
+    flex: 1;
+    min-height: 90px;
+}
+
+.option img {
+    width: 100%;
+    height: 135px;
+    object-fit: contain;
+    display: block;
+    border-radius: 15px;
+    margin-bottom: 12px;
+}
+
+.option.correct {
+    background: #BDEBD0;
+    outline: 3px solid #398457;
+}
+
+.option.retry {
+    background: #FFD6B5;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+#nextButton {
+    background: #b8320f;
+    color: white;
+}
+
+#feedback {
+    min-height: 55px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.memory-card {
+    width: 105px;
+    height: 105px;
+    font-size: 36px;
+    background: #FFA2B6;
+}
+
+.memory-card.matched {
+    background: #BDEBD0;
+    opacity: 1;
+}
+
+.puzzle-board {
+    display: grid;
+    gap: 4px;
+    width: min(340px, 100%);
+    aspect-ratio: 1;
+}
+
+.puzzle-tile {
+    min-width: 0;
+    min-height: 0;
+    border-radius: 5px;
+    padding: 0;
+    background-repeat: no-repeat;
+}
+
+.puzzle-tile.selected {
+    outline: 4px solid #245c99;
+    z-index: 1;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+}
+
+body.calm * {
+    animation: none !important;
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header h2 {
+        display: none;
+    }
+
+    .stats article {
+        padding: 10px;
+    }
+
+    .game-panel {
+        padding: 18px;
+    }
+
+    .option {
+        min-width: 110px;
+    }
+}

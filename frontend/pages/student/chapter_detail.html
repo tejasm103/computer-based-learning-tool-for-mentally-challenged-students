@@ -1,0 +1,216 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ chapter.title }} | MindVerse</title>
+<link rel="stylesheet"
+      href="{% static 'css/chapter_detail.css' %}?v=2">
+    <link rel="stylesheet"
+          href="{% static 'css/learning.css' %}">
+
+    <script defer
+            src="{% static 'js/learning.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="/dashboard/">
+        <span class="logo">M</span>
+        MindVerse
+    </a>
+
+    <div class="actions">
+
+        <button id="fontToggle"
+                type="button"
+                aria-pressed="false">
+            Aa Large Text
+        </button>
+
+        <button id="calmToggle"
+                type="button"
+                aria-pressed="false">
+            🌿 Calm Mode
+        </button>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <nav class="breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'curriculum:subjects' %}">
+            Subjects
+        </a>
+
+        <span>/</span>
+
+        <a href="{% url 'curriculum:subject_detail' subject.slug %}">
+            {{ subject.name }}
+        </a>
+
+        <span>/</span>
+
+        <strong>{{ chapter.title }}</strong>
+
+    </nav>
+
+    <section class="chapter-hero">
+
+        <div>
+
+            <span class="eyebrow">
+                {{ chapter.level.name }}
+            </span>
+
+            <h1>{{ chapter.title }}</h1>
+
+            <p>{{ chapter.description }}</p>
+
+            <p>
+                {{ lesson_count }} lessons available
+            </p>
+
+            <a class="button primary"
+               href="#lessonLibrary">
+                Start Learning →
+            </a>
+
+        </div>
+
+        <div class="hero-icon"
+             aria-hidden="true">
+
+            {{ chapter.icon }}
+
+        </div>
+
+    </section>
+
+    <section class="progress-panel">
+
+        <h2>Your Chapter Progress</h2>
+
+        <strong>{{ progress_percentage }}%</strong>
+
+        <progress value="{{ progress_percentage }}"
+                  max="100"
+                  aria-label="Chapter progress">
+        </progress>
+
+        <p>
+            {{ completed_count }} of
+            {{ lesson_count }} lessons completed
+        </p>
+
+    </section>
+
+    <section id="lessonLibrary">
+
+        <h2>Choose a Lesson</h2>
+
+        <p>Learn one lesson at a time.</p>
+
+        <label class="search-label">
+
+            Search lessons
+
+            <input type="search"
+                   id="lessonSearch"
+                   placeholder="Find a lesson...">
+
+        </label>
+
+        <p id="searchStatus"
+           role="status"></p>
+
+        <div class="lesson-grid">
+
+            {% for lesson in lessons %}
+
+            <article class="lesson-card"
+                     data-title="{{ lesson.title|lower }}">
+
+                <div class="lesson-art">
+
+                    {% if lesson.thumbnail %}
+
+                    <img src="{% static lesson.thumbnail %}"
+                         alt=""
+                         loading="lazy">
+
+                    {% else %}
+
+                    <span aria-hidden="true">
+                        {{ chapter.icon }}
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+                <span class="eyebrow">
+                    Lesson {{ forloop.counter }}
+                </span>
+
+                <h3>{{ lesson.title }}</h3>
+
+                <p>{{ lesson.description }}</p>
+
+                <p>
+                    {{ lesson.estimated_minutes }} min
+                </p>
+
+                {% if lesson.is_completed %}
+
+                <span class="completed">
+                    ✓ Completed
+                </span>
+
+                {% endif %}
+
+                <a class="button primary"
+                   href="{% url 'curriculum:lesson_detail' subject.slug chapter.slug lesson.slug %}">
+
+                    {% if lesson.is_completed %}
+                        Review Lesson
+                    {% else %}
+                        Open Lesson →
+                    {% endif %}
+
+                </a>
+
+            </article>
+
+            {% empty %}
+
+            <p>No lessons have been published yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    MindVerse — Inclusive Learning Lab
+</footer>
+
+</body>
+</html>

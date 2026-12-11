@@ -1,0 +1,226 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Arithmetic Adventure | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/math_arithmetic_game.css' %}">
+
+    <script defer
+            src="{% static 'js/math_arithmetic_game.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="/dashboard/" class="brand">
+        MindVerse
+        <small>Mathematics Learning Lab</small>
+    </a>
+
+    <button id="calmButton"
+            aria-pressed="false">
+        Calm Mode
+    </button>
+
+    <a class="button"
+       href="{% url 'curriculum:subject_detail' subject.slug %}">
+        Back to Mathematics
+    </a>
+
+</header>
+
+<main class="game-room">
+
+    <section class="hero">
+
+        <span>INTERACTIVE LEARNING LAB</span>
+
+        <h1>Arithmetic Adventure</h1>
+
+        <p>
+            Learn addition and subtraction
+            with real-world objects.
+        </p>
+
+    </section>
+
+    <section class="mode-selector">
+
+        <button id="additionMode"
+                class="mode-card active"
+                aria-pressed="true">
+
+            <strong>+</strong>
+            Addition
+
+        </button>
+
+        <button id="subtractionMode"
+                class="mode-card"
+                aria-pressed="false">
+
+            <strong>−</strong>
+            Subtraction
+
+        </button>
+
+    </section>
+
+    <section class="settings">
+
+        <div>
+
+            <label for="language">Language</label>
+
+            <select id="language">
+
+                <option value="en-IN">English</option>
+                <option value="kn-IN">ಕನ್ನಡ</option>
+                <option value="hi-IN">हिन्दी</option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label for="difficulty">Difficulty</label>
+
+            <select id="difficulty">
+
+                <option value="5">Foundation</option>
+                <option value="10">Basic</option>
+                <option value="20">Intermediate</option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label for="voiceSpeed">Voice Speed</label>
+
+            <select id="voiceSpeed">
+
+                <option value="0.65">Very Slow</option>
+                <option value="0.85" selected>Slow</option>
+                <option value="1">Normal</option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <article>
+            Question
+            <strong id="roundNumber">1</strong>
+        </article>
+
+        <article>
+            Completed
+            <strong id="completedCount">0</strong>
+        </article>
+
+        <article>
+            Stars
+            <strong id="stars">0</strong>
+        </article>
+
+    </section>
+
+    <section class="game-panel"
+             id="gamePanel"
+             data-apple="{% static 'assets/images/lessons/mathematics/apple.jpg' %}">
+
+        <h2 id="questionText">Add the apples</h2>
+
+        <p id="instructionText"></p>
+
+        <div class="voice-controls">
+
+            <button id="listenButton">
+                🔊 Listen
+            </button>
+
+            <button id="stopVoice">
+                Stop Voice
+            </button>
+
+        </div>
+
+        <p id="voiceStatus" role="status"></p>
+
+        <div class="visual-area">
+
+            <div id="groupA" class="object-grid"></div>
+
+            <div id="operator" class="operator">+</div>
+
+            <div id="groupB" class="object-grid"></div>
+
+        </div>
+
+        <div id="equation" class="equation">
+
+            2 + 3 = ?
+
+        </div>
+
+        <p id="objectStatus" aria-live="polite"></p>
+
+        <h3 id="answerHeading">Choose the answer</h3>
+
+        <div id="answerOptions"
+             class="answer-options">
+        </div>
+
+        <p id="feedback"
+           class="feedback"
+           role="status"
+           aria-live="polite">
+        </p>
+
+        <div class="actions">
+
+            <button id="hintButton">💡 Hint</button>
+
+            <button id="resetButton">Try Again</button>
+
+            <button id="nextButton"
+                    class="primary"
+                    disabled>
+
+                Next Question →
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    MindVerse · Explore · Learn · Practice
+
+</footer>
+
+</body>
+</html>

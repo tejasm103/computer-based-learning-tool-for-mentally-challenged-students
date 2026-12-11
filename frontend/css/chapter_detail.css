@@ -1,0 +1,455 @@
+/* MINDVERSE CHAPTER LEARNING LAB */
+
+:root {
+    --cream: #EBE9E1;
+    --orange: #E43D12;
+    --dark-orange: #B8320F;
+    --rose: #D6536D;
+    --pink: #FFA2B6;
+    --yellow: #EFB11D;
+    --peach: #FFD6B5;
+    --mint: #BDEBD0;
+    --text: #302A25;
+
+    --shadow:
+        8px 8px 18px #ceccc5,
+        -8px -8px 18px #ffffff;
+
+    --inset:
+        inset 5px 5px 10px #d1cfc8,
+        inset -5px -5px 10px #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--cream) !important;
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* MAIN LAYOUT */
+
+main,
+.main-content,
+.main-area,
+.page-content,
+.content-wrapper {
+    min-width: 0;
+    flex: 1;
+    max-width: none !important;
+}
+
+.container {
+    width: 94%;
+    max-width: 1600px !important;
+    margin: auto;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: var(--cream) !important;
+    border: none !important;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.sidebar a {
+    color: var(--text);
+    border-radius: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: var(--peach) !important;
+    color: var(--dark-orange) !important;
+}
+
+/* HERO */
+
+.hero,
+.chapter-hero,
+.learning-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(25px, 4vw, 55px);
+    background: linear-gradient(
+        135deg,
+        #E43D12,
+        #B8320F
+    ) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 35px !important;
+    box-shadow: var(--shadow);
+}
+
+.hero h1,
+.chapter-hero h1,
+.learning-hero h1 {
+    color: white !important;
+    font-size: clamp(32px, 4vw, 60px);
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.hero p,
+.chapter-hero p,
+.learning-hero p {
+    color: #FFF0E8 !important;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    padding: 25px;
+    border: none !important;
+    border-radius: 25px !important;
+    box-shadow: var(--shadow);
+    color: var(--text) !important;
+}
+
+.stat-card:nth-child(1) {
+    background: var(--pink) !important;
+}
+
+.stat-card:nth-child(2) {
+    background: #FFE69A !important;
+}
+
+.stat-card:nth-child(3) {
+    background: var(--mint) !important;
+}
+
+.stat-card:nth-child(4) {
+    background: var(--peach) !important;
+}
+
+/* LESSON GRID */
+
+.lesson-grid,
+.lessons-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    gap: 28px;
+    margin: 30px 0;
+}
+
+/* NEUMORPHIC LESSON CARDS */
+
+.lesson-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    background: var(--cream) !important;
+    border: none !important;
+    border-radius: 28px !important;
+    box-shadow: var(--shadow);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.lesson-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        12px 12px 25px #c9c7bf,
+        -10px -10px 22px #ffffff;
+}
+
+.lesson-card h2,
+.lesson-card h3 {
+    color: var(--text) !important;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.lesson-card p {
+    color: #514940 !important;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* LESSON IMAGES */
+
+.lesson-image,
+.lesson-thumbnail,
+.lesson-visual {
+    width: 100%;
+    min-height: 160px;
+    overflow: hidden;
+    border-radius: 22px !important;
+    background: var(--peach);
+}
+
+.lesson-image img,
+.lesson-thumbnail img,
+.lesson-visual img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    border-radius: 22px;
+}
+
+.lesson-card:nth-child(4n + 1) .lesson-image {
+    background: var(--pink);
+}
+
+.lesson-card:nth-child(4n + 2) .lesson-image {
+    background: #FFE69A;
+}
+
+.lesson-card:nth-child(4n + 3) .lesson-image {
+    background: var(--peach);
+}
+
+.lesson-card:nth-child(4n + 4) .lesson-image {
+    background: var(--mint);
+}
+
+/* LESSON ICON */
+
+.lesson-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: var(--peach) !important;
+    font-size: 32px;
+    box-shadow: var(--shadow);
+}
+
+/* LESSON STATUS */
+
+.lesson-number,
+.lesson-level,
+.level-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    background: var(--peach) !important;
+    color: #7A2C14 !important;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.completed-badge,
+.status-completed {
+    background: var(--mint) !important;
+    color: #24563C !important;
+    padding: 7px 14px;
+    border-radius: 50px;
+    font-weight: 700;
+}
+
+/* SEARCH */
+
+input[type="search"],
+input[type="text"],
+select {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid transparent !important;
+    border-radius: 17px !important;
+    background: var(--cream) !important;
+    color: var(--text) !important;
+    font-size: 16px;
+    box-shadow: var(--inset);
+}
+
+input::placeholder {
+    color: #70665D;
+}
+
+/* PRIMARY BUTTONS */
+
+.primary-button,
+.primary-btn,
+.lesson-button,
+.lesson-btn,
+.open-lesson,
+.start-lesson,
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 14px 22px;
+    background: var(--dark-orange) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 16px !important;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.lesson-card .lesson-button,
+.lesson-card .lesson-btn,
+.lesson-card .open-lesson,
+.lesson-card .start-lesson {
+    width: 100%;
+    margin-top: auto;
+}
+
+.primary-button:hover,
+.lesson-button:hover,
+.lesson-btn:hover,
+.btn-primary:hover {
+    background: #96300F !important;
+}
+
+/* SECONDARY BUTTONS */
+
+.secondary-button,
+.secondary-btn,
+.back-button,
+.back-btn {
+    padding: 12px 20px;
+    background: var(--cream) !important;
+    color: var(--text) !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: var(--shadow);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* PROGRESS */
+
+.progress-track,
+.progress-bar {
+    border-radius: 50px !important;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: var(--dark-orange) !important;
+    border-radius: 50px;
+}
+
+.chapter-hero .progress-fill,
+.hero .progress-fill {
+    background: #FFE69A !important;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading h2,
+.section-title {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 900;
+    color: var(--text) !important;
+}
+
+.section-heading p {
+    color: #514940;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #302A25;
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* CALM MODE */
+
+body.calm-mode *,
+body.no-animations * {
+    animation: none !important;
+    transition: none !important;
+}
+
+body.calm-mode .lesson-card:hover,
+body.no-animations .lesson-card:hover {
+    transform: none;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .lesson-grid,
+    .lessons-grid {
+        grid-template-columns:
+            repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+        gap: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero,
+    .chapter-hero {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .lesson-grid,
+    .lessons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-card {
+        padding: 16px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .lesson-card:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,569 @@
+
+/* ========================================
+   MINDVERSE REALISTIC 3D BOOK
+======================================== */
+
+.book-stage {
+    perspective: 2400px;
+    overflow: visible;
+}
+
+.book {
+    position: relative;
+    transform-style: preserve-3d;
+    isolation: isolate;
+}
+
+.book-page {
+    position: relative;
+    backface-visibility: hidden;
+}
+
+.left-page {
+    background: linear-gradient(
+        90deg,
+        #fffdf8 0%,
+        #fdfbf7 91%,
+        #e4dccb 100%
+    );
+}
+
+.right-page {
+    background: linear-gradient(
+        90deg,
+        #e4dccb 0%,
+        #fdfbf7 9%,
+        #fffdf8 100%
+    );
+}
+
+/* Central book binding */
+
+.book::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    bottom: 13px;
+    left: 50%;
+    width: 22px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(65, 48, 35, 0.14),
+        transparent
+    );
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Moving paper */
+
+.realistic-page {
+    position: absolute;
+    transform-style: preserve-3d;
+    z-index: 100;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.realistic-page.forward {
+    transform-origin: left center;
+}
+
+.realistic-page.backward {
+    transform-origin: right center;
+}
+
+/* Front and back of the paper */
+
+.realistic-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 22px;
+    background: #fdfbf7;
+}
+
+.realistic-face.back {
+    transform: rotateY(180deg);
+}
+
+.realistic-face > .book-page {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    margin: 0;
+    animation: none !important;
+    transform: none !important;
+}
+
+/* Dynamic paper shadow */
+
+.paper-shadow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        rgba(55, 40, 70, 0.20),
+        transparent 45%,
+        rgba(255, 255, 255, 0.22)
+    );
+}
+
+/* Forward page rotation */
+
+.realistic-page.forward {
+    animation: realisticForward
+        950ms ease-in-out forwards;
+}
+
+@keyframes realisticForward {
+
+    0% {
+        transform: rotateY(0deg);
+        filter: brightness(1);
+    }
+
+    25% {
+        transform: rotateY(-40deg);
+        filter: brightness(0.96);
+    }
+
+    50% {
+        transform: rotateY(-90deg);
+        filter: brightness(0.84);
+    }
+
+    75% {
+        transform: rotateY(-140deg);
+        filter: brightness(0.94);
+    }
+
+    100% {
+        transform: rotateY(-180deg);
+        filter: brightness(1);
+    }
+}
+
+/* Backward page rotation */
+
+.realistic-page.backward {
+    animation: realisticBackward
+        950ms ease-in-out forwards;
+}
+
+@keyframes realisticBackward {
+
+    0% {
+        transform: rotateY(0deg);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: rotateY(90deg);
+        filter: brightness(0.84);
+    }
+
+    100% {
+        transform: rotateY(180deg);
+        filter: brightness(1);
+    }
+}
+
+/* Prevent accidental double navigation */
+
+body.book-turning .book-navigation {
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+body.book-turning .book {
+    pointer-events: none;
+}
+
+/* Accessibility */
+
+@media (max-width: 750px) {
+
+    .book::after {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .realistic-page {
+        animation: none !important;
+    }
+}
+
+.calm-mode .realistic-page {
+    animation: none !important;
+}
+
+/* =========================================
+   MINDVERSE COMPACT 3D BOOK DESIGN
+========================================= */
+
+/* Main learning area */
+
+.learning-room {
+    max-width: 1250px;
+    width: calc(100% - 40px);
+    margin: 0 auto;
+}
+
+/* Compact lesson heading */
+
+.lesson-heading {
+    max-width: 1100px;
+    margin: 12px auto 20px;
+    padding: 16px 22px;
+    border-radius: 28px;
+}
+
+.lesson-heading h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 8px 0;
+    line-height: 1.2;
+}
+
+.lesson-heading p {
+    font-size: 16px;
+    margin: 6px 0;
+}
+
+.lesson-heading .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.lesson-counter {
+    font-size: 13px;
+    padding: 8px 18px;
+    margin-top: 8px;
+}
+
+/* Reduce overall book size */
+
+.book-stage {
+    max-width: 1080px;
+    width: 100%;
+    margin: 20px auto;
+    perspective: 2400px;
+}
+
+.book {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 10px;
+    border-radius: 28px;
+    box-sizing: border-box;
+}
+
+/* Compact book pages */
+
+.book-page {
+    min-height: 420px;
+    padding: 20px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+/* Left page */
+
+.left-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.left-page h2 {
+    font-size: 28px;
+    margin: 6px 0;
+}
+
+.left-page p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Smaller real-world photograph */
+
+.lesson-picture {
+    width: 100%;
+    max-width: 320px;
+    height: 220px;
+    object-fit: contain;
+    padding: 10px;
+    border-radius: 24px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Page labels */
+
+.page-label {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    padding: 8px 15px;
+    margin-bottom: 10px;
+}
+
+/* Lesson explanation */
+
+.content-block {
+    padding: 16px;
+    margin: 10px 0;
+    border-radius: 22px;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.content-block h2 {
+    font-size: 24px;
+    margin: 0 0 10px;
+}
+
+.content-block p {
+    margin: 6px 0;
+}
+
+.content-image {
+    max-height: 200px;
+    object-fit: contain;
+}
+
+/* Compact multilingual voice lab */
+
+.voice-lab {
+    padding: 16px;
+    margin-top: 14px;
+    border-radius: 24px;
+}
+
+.voice-lab-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.voice-lab-heading h3 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.voice-lab-heading p {
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.voice-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    font-size: 21px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+}
+
+.voice-lab label {
+    display: block;
+    font-size: 13px;
+    margin: 8px 0 5px;
+}
+
+.voice-lab select {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 15px;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+/* Compact voice buttons */
+
+.voice-action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.voice-action-grid button {
+    min-height: 44px;
+    padding: 9px 12px;
+    font-size: 14px;
+    border-radius: 14px;
+}
+
+#voiceRepeat {
+    grid-column: 1 / -1;
+}
+
+#voiceStatus {
+    font-size: 13px;
+    margin: 10px 0 0;
+    min-height: 20px;
+}
+
+/* Completion panel */
+
+.completion-panel {
+    max-width: 1050px;
+    margin: 18px auto 10px;
+    padding: 10px;
+}
+
+.complete-button {
+    min-height: 46px;
+    padding: 10px 18px;
+    font-size: 15px;
+    border-radius: 16px;
+}
+
+/* Previous and next navigation */
+
+.book-navigation {
+    max-width: 1050px;
+    margin: 12px auto 20px;
+    gap: 12px;
+}
+
+.nav-button {
+    min-height: 46px;
+    padding: 10px 18px;
+    font-size: 15px;
+    border-radius: 16px;
+}
+
+/* Preserve realistic book animation */
+
+.book {
+    transform-style: preserve-3d;
+}
+
+.realistic-face > .book-page {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.book::after {
+    top: 10px;
+    bottom: 10px;
+    width: 18px;
+}
+
+/* Large text accessibility */
+
+.large-text .content-block {
+    font-size: 24px;
+    line-height: 1.8;
+}
+
+.large-text .content-block h2 {
+    font-size: 30px;
+}
+
+/* Tablet screens */
+
+@media (max-width: 1000px) {
+
+    .learning-room {
+        width: calc(100% - 24px);
+    }
+
+    .book-page {
+        padding: 16px;
+    }
+
+    .lesson-picture {
+        max-width: 280px;
+        height: 200px;
+    }
+}
+
+/* Mobile screens */
+
+@media (max-width: 750px) {
+
+    .book {
+        grid-template-columns: 1fr;
+    }
+
+    .book-page {
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .lesson-picture {
+        max-width: 260px;
+        height: 190px;
+    }
+
+    .lesson-heading h1 {
+        font-size: 28px;
+    }
+
+    .book-navigation {
+        gap: 8px;
+    }
+
+    .nav-button {
+        font-size: 13px;
+        padding: 10px;
+    }
+}
+/* KANNADA AND HINDI READING SUPPORT */
+
+.kannada-text,
+[lang="kn"] {
+    font-family:
+        "Noto Sans Kannada",
+        "Tunga",
+        "Nirmala UI",
+        sans-serif;
+}
+
+.hindi-text,
+[lang="hi"] {
+    font-family:
+        "Noto Sans Devanagari",
+        "Mangal",
+        "Nirmala UI",
+        sans-serif;
+}
+
+.kannada-text,
+.hindi-text {
+    font-size: 21px;
+    line-height: 1.9;
+    overflow-wrap: break-word;
+}
+
+.large-text .kannada-text,
+.large-text .hindi-text {
+    font-size: 28px;
+}
+
+.reading-mode .kannada-text,
+.reading-mode .hindi-text {
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: 2;
+}

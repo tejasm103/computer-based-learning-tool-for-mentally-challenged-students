@@ -1,0 +1,112 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pending Approval | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/auth.css' %}">
+
+</head>
+
+<body class="library-auth">
+
+    <main class="library-window">
+
+        <header class="library-header">
+
+            <a href="{% url 'home' %}"
+               class="library-logo">
+                <span>Mind</span>Verse
+            </a>
+
+            <a href="{% url 'accounts:login' %}"
+               class="signup-button">
+                Log In
+            </a>
+
+        </header>
+
+        <section class="library-content">
+
+            <div class="pending-section">
+
+                <div class="pending-icon"
+                     aria-hidden="true">
+                    &#9201;
+                </div>
+
+                <p class="pending-eyebrow">
+                    ACCOUNT VERIFICATION
+                </p>
+
+                <h1>Awaiting approval</h1>
+
+                <p class="pending-description">
+                    Thank you for choosing MindVerse.
+                    Your account must be approved by
+                    an administrator before you can
+                    sign in.
+                </p>
+
+                <div class="pending-status">
+
+                    <span class="status-dot"></span>
+
+                    Pending administrator approval
+
+                </div>
+
+                <div class="pending-information">
+
+                    <h3>What happens next?</h3>
+
+                    <p>
+                        1. Administrator reviews your account.
+                    </p>
+
+                    <p>
+                        2. Your account is approved.
+                    </p>
+
+                    <p>
+                        3. You can sign in and begin learning.
+                    </p>
+
+                </div>
+
+                <a href="{% url 'accounts:login' %}"
+                   class="pending-button">
+                    Return to Login
+                </a>
+
+                <p class="login-caption">
+                    MindVerse — Inclusive Learning Lab
+                </p>
+
+            </div>
+
+            <div class="illustration-section">
+
+                <img
+                    src="{% static 'assets/images/mindverse-books.png' %}"
+                    alt="Stack of colourful books"
+                    class="books-illustration">
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

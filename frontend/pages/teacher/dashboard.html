@@ -1,0 +1,678 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/teacher_dashboard.css' %}">
+
+    <script defer
+            src="{% static 'js/teacher_dashboard.js' %}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+
+        📚 MindVerse
+
+        <small>Teacher Portal</small>
+
+    </div>
+
+    <div class="header-actions">
+
+        <span>{{ teacher_name }}</span>
+
+        <button id="refreshButton">
+            Refresh
+        </button>
+
+        <form method="post"
+              action="{% url 'accounts:logout' %}">
+
+            {% csrf_token %}
+
+            <button class="logout">
+                Sign Out
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <!-- WELCOME -->
+
+    <section class="hero">
+
+        <div>
+
+            <span>TEACHER MONITORING SYSTEM</span>
+
+            <h1>Teacher Dashboard</h1>
+
+            <p>
+                Welcome, {{ teacher_name }}.
+                Monitor student learning and activities.
+            </p>
+
+        </div>
+
+        <div class="hero-icon">👩‍🏫</div>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="stats-grid">
+
+        <article class="stat-card">
+
+            <span class="stat-icon">👥</span>
+
+            <strong>{{ total_students }}</strong>
+
+            <p>Total Students</p>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span class="stat-icon">📚</span>
+
+            <strong>
+                {{ total_completed_lessons }}
+            </strong>
+
+            <p>Completed Lessons</p>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span class="stat-icon">🎮</span>
+
+            <strong>
+                {{ total_completed_games }}
+            </strong>
+
+            <p>Completed Games</p>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span class="stat-icon">📝</span>
+
+            <strong>
+                {{ total_completed_quizzes }}
+            </strong>
+
+            <p>Completed Quizzes</p>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span class="stat-icon">🎨</span>
+
+            <strong>{{ total_practices }}</strong>
+
+            <p>Practice Activities</p>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span class="stat-icon">📋</span>
+
+            <strong>{{ total_assignments }}</strong>
+
+            <p>Submitted Assignments</p>
+
+        </article>
+
+    </section>
+
+    <!-- STUDENT MONITORING -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Student Monitoring</h2>
+
+                <p>
+                    View individual learning activities.
+                </p>
+
+            </div>
+
+            <input type="search"
+                   id="studentSearch"
+                   placeholder="Search student..."
+                   aria-label="Search student">
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table id="studentTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Student</th>
+
+                        <th>Lessons</th>
+
+                        <th>Progress</th>
+
+                        <th>Games</th>
+
+                        <th>Quizzes</th>
+
+                        <th>Quiz Average</th>
+
+                        <th>Assignments</th>
+
+                        <th>Practice</th>
+
+                        <th>XP</th>
+
+                        <th>Stars</th>
+
+                        <th>Details</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for student in students %}
+
+                    <tr class="student-row"
+                        data-name="{{ student.name }} {{ student.username }}">
+
+                        <td>
+
+                            <strong>
+                                {{ student.name }}
+                            </strong>
+
+                            <small>
+                                {{ student.username }}
+                            </small>
+
+                        </td>
+
+                        <td>
+                            {{ student.completed_lessons }}
+                        </td>
+
+                        <td>
+
+                            <div class="progress-track">
+
+                                <div class="progress-fill"
+                                     data-progress="{{ student.progress }}">
+                                </div>
+
+                            </div>
+
+                            {{ student.progress }}%
+
+                            <script>
+                                (() => {
+                                    const cell = document.currentScript.parentElement;
+                                    const fill = cell.querySelector('.progress-fill');
+                                    const progress = Number.parseFloat(fill.dataset.progress);
+                                    fill.style.width = `${Number.isFinite(progress) ? Math.max(0, Math.min(100, progress)) : 0}%`;
+                                })();
+                            </script>
+
+                        </td>
+
+                        <td>{{ student.games }}</td>
+
+                        <td>{{ student.quizzes }}</td>
+
+                        <td>
+
+                            {% if student.quizzes %}
+
+                                {{ student.quiz_average }}%
+
+                            {% else %}
+
+                                Not attempted
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ student.assignments }}
+                        </td>
+
+                        <td>
+                            {{ student.practices }}
+                        </td>
+
+                        <td>{{ student.xp }}</td>
+
+                        <td>⭐ {{ student.stars }}</td>
+
+                        <td>
+
+                            <button
+                                class="details-button"
+                                data-target="student-{{ student.id }}">
+
+                                View
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="11">
+
+                            No students have been
+                            assigned to this teacher.
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="searchMessage"
+           role="status"
+           hidden>
+
+            No matching students.
+
+        </p>
+
+    </section>
+
+    <!-- INDIVIDUAL STUDENT DETAILS -->
+
+    {% for student in students %}
+
+    <dialog id="student-{{ student.id }}"
+            class="student-dialog">
+
+        <h2>{{ student.name }}</h2>
+
+        <p>
+            Username: {{ student.username }}
+        </p>
+
+        <div class="detail-grid">
+
+            <article>
+
+                <strong>
+                    {{ student.completed_lessons }}
+                    / {{ student.total_lessons }}
+                </strong>
+
+                <span>Lessons Completed</span>
+
+            </article>
+
+            <article>
+
+                <strong>{{ student.games }}</strong>
+
+                <span>Games Completed</span>
+
+            </article>
+
+            <article>
+
+                <strong>{{ student.quizzes }}</strong>
+
+                <span>Quizzes Completed</span>
+
+            </article>
+
+            <article>
+
+                <strong>{{ student.practices }}</strong>
+
+                <span>Practice Activities</span>
+
+            </article>
+
+            <article>
+
+                <strong>
+                    {{ student.assignments }}
+                </strong>
+
+                <span>Assignments Submitted</span>
+
+            </article>
+
+            <article>
+
+                <strong>
+                    {{ student.pending_review }}
+                </strong>
+
+                <span>Awaiting Review</span>
+
+            </article>
+
+            <article>
+
+                <strong>{{ student.xp }}</strong>
+
+                <span>Total XP</span>
+
+            </article>
+
+            <article>
+
+                <strong>{{ student.stars }}</strong>
+
+                <span>Total Stars</span>
+
+            </article>
+
+        </div>
+
+        <p>
+
+            Last login:
+
+            {{ student.last_login|date:"d M Y, h:i A"|default:"No login recorded" }}
+
+        </p>
+
+        <button class="close-dialog">
+            Close
+        </button>
+
+    </dialog>
+
+    {% endfor %}
+
+    <!-- RECENT GAME ACTIVITIES -->
+
+    <section class="panel">
+
+        <h2>🎮 Recent Game Activities</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Student</th>
+
+                        <th>Game</th>
+
+                        <th>Difficulty</th>
+
+                        <th>XP</th>
+
+                        <th>Stars</th>
+
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for game in recent_games %}
+
+                    <tr>
+
+                        <td>
+                            {{ game.student.username }}
+                        </td>
+
+                        <td>{{ game.game_title }}</td>
+
+                        <td>{{ game.level|title }}</td>
+
+                        <td>{{ game.points }}</td>
+
+                        <td>⭐ {{ game.stars }}</td>
+
+                        <td>
+                            {{ game.created_at|date:"d M Y, h:i A" }}
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="6">
+                            No game activities yet.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- RECENT QUIZZES -->
+
+    <section class="panel">
+
+        <h2>📝 Recent Quiz Results</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Student</th>
+
+                        <th>Quiz</th>
+
+                        <th>Marks</th>
+
+                        <th>Percentage</th>
+
+                        <th>XP</th>
+
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for result in recent_quizzes %}
+
+                    <tr>
+
+                        <td>
+                            {{ result.student.username }}
+                        </td>
+
+                        <td>{{ result.quiz.title }}</td>
+
+                        <td>
+
+                            {{ result.correct_answers }}
+
+                            /
+
+                            {{ result.total_questions }}
+
+                        </td>
+
+                        <td>
+                            {{ result.percentage }}%
+                        </td>
+
+                        <td>{{ result.xp }}</td>
+
+                        <td>
+                            {{ result.created_at|date:"d M Y" }}
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="6">
+                            No quiz results yet.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- RECENT PRACTICE ACTIVITIES -->
+
+    <section class="panel">
+
+        <h2>🎨 Recent Practice Activities</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Student</th>
+
+                        <th>Activity</th>
+
+                        <th>Type</th>
+
+                        <th>Duration</th>
+
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for practice in recent_practices %}
+
+                    <tr>
+
+                        <td>
+                            {{ practice.student.username }}
+                        </td>
+
+                        <td>{{ practice.title }}</td>
+
+                        <td>
+                            {{ practice.get_practice_type_display }}
+                        </td>
+
+                        <td>
+                            {{ practice.duration_seconds }}
+                            seconds
+                        </td>
+
+                        <td>
+                            {{ practice.created_at|date:"d M Y" }}
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="5">
+                            No practice activities yet.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    MindVerse — Inclusive Learning Lab
+
+    <p>Teacher Monitoring Dashboard</p>
+
+</footer>
+
+</body>
+</html>

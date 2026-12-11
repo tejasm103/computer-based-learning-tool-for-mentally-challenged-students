@@ -1,0 +1,464 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Practice Lab | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/practice_lab.css' %}">
+
+    <script defer
+            src="{% static 'js/practice_lab.js' %}">
+    </script>
+
+</head>
+
+<body data-save-url="{% url 'curriculum:save_practice_session' %}">
+
+<div hidden>
+    {% csrf_token %}
+</div>
+
+<header class="topbar">
+
+    <a class="brand" href="/dashboard/">
+        📚 MindVerse
+    </a>
+
+    <nav>
+
+        <a href="/student-dashboard/">
+            Dashboard
+        </a>
+
+        <a href="/dashboard/">
+            Bookshelf
+        </a>
+
+        <button id="calmToggle"
+                aria-pressed="false">
+            Calm Mode
+        </button>
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div>
+
+            <span>INTERACTIVE LEARNING WORKSPACE</span>
+
+            <h1>Learn by doing.</h1>
+
+            <p>
+                Write, draw, colour and practise
+                at your own pace.
+            </p>
+
+            <button id="welcomeVoice">
+                🔊 Listen to instructions
+            </button>
+
+        </div>
+
+        <div class="hero-icon"
+             aria-hidden="true">
+            🎨
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <article>
+            <strong id="practiceCount">
+                {{ practice_count }}
+            </strong>
+            <span>Saved Practices</span>
+        </article>
+
+        <article>
+            <strong>{{ practice_minutes }}</strong>
+            <span>Practice Minutes</span>
+        </article>
+
+        <article>
+            <strong>7</strong>
+            <span>Learning Workspaces</span>
+        </article>
+
+    </section>
+
+    <section class="mode-grid">
+
+        <button class="mode-card active"
+                data-mode="drawing">
+            <span>🎨</span>
+            Drawing
+        </button>
+
+        <button class="mode-card"
+                data-mode="english">
+            <span>🔤</span>
+            English
+        </button>
+
+        <button class="mode-card"
+                data-mode="kannada">
+            <span>ಅ</span>
+            Kannada
+        </button>
+
+        <button class="mode-card"
+                data-mode="hindi">
+            <span>अ</span>
+            Hindi
+        </button>
+
+        <button class="mode-card"
+                data-mode="mathematics">
+            <span>🔢</span>
+            Mathematics
+        </button>
+
+        <button class="mode-card"
+                data-mode="colouring">
+            <span>🌈</span>
+            Colouring
+        </button>
+
+        <button class="mode-card"
+                data-mode="typing">
+            <span>⌨️</span>
+            Typing
+        </button>
+
+    </section>
+
+    <section class="workspace">
+
+        <div class="workspace-heading">
+
+            <div>
+
+                <h2 id="workspaceTitle">
+                    Drawing Studio
+                </h2>
+
+                <p id="instructions">
+                    Choose a colour and start drawing.
+                </p>
+
+            </div>
+
+            <button id="listenInstruction">
+                🔊 Listen
+            </button>
+
+        </div>
+
+        <!-- DRAWING WORKSPACE -->
+
+        <div id="drawingWorkspace">
+
+            <div class="toolbar">
+
+                <button class="tool active"
+                        data-tool="pencil">
+                    ✏️ Pencil
+                </button>
+
+                <button class="tool"
+                        data-tool="brush">
+                    🖌️ Brush
+                </button>
+
+                <button class="tool"
+                        data-tool="eraser">
+                    Eraser
+                </button>
+
+                <label>
+                    Colour
+
+                    <input type="color"
+                           id="colourPicker"
+                           value="#302A25">
+                </label>
+
+                <label>
+                    Size
+
+                    <input type="range"
+                           id="brushSize"
+                           min="2"
+                           max="40"
+                           value="6">
+                </label>
+
+                <button id="undoButton">
+                    ↶ Undo
+                </button>
+
+                <button id="redoButton">
+                    ↷ Redo
+                </button>
+
+                <button id="clearButton">
+                    Clear
+                </button>
+
+            </div>
+
+            <div class="colour-palette">
+
+                <button data-colour="#302A25"
+                        aria-label="Black"
+                        style="--colour:#302A25">
+                </button>
+
+                <button data-colour="#E53935"
+                        aria-label="Red"
+                        style="--colour:#E53935">
+                </button>
+
+                <button data-colour="#1565C0"
+                        aria-label="Blue"
+                        style="--colour:#1565C0">
+                </button>
+
+                <button data-colour="#2E7D32"
+                        aria-label="Green"
+                        style="--colour:#2E7D32">
+                </button>
+
+                <button data-colour="#FBC02D"
+                        aria-label="Yellow"
+                        style="--colour:#FBC02D">
+                </button>
+
+                <button data-colour="#F57C00"
+                        aria-label="Orange"
+                        style="--colour:#F57C00">
+                </button>
+
+                <button data-colour="#8E24AA"
+                        aria-label="Purple"
+                        style="--colour:#8E24AA">
+                </button>
+
+                <button data-colour="#EC407A"
+                        aria-label="Pink"
+                        style="--colour:#EC407A">
+                </button>
+
+            </div>
+
+            <div class="canvas-wrapper">
+
+                <canvas id="guideCanvas"
+                        width="1000"
+                        height="560"
+                        aria-hidden="true">
+                </canvas>
+
+                <canvas id="drawingCanvas"
+                        width="1000"
+                        height="560"
+                        aria-label="Drawing practice area">
+                </canvas>
+
+            </div>
+
+            <div id="exerciseControls"
+                 class="exercise-controls"
+                 hidden>
+
+                <button id="previousExercise">
+                    ← Previous
+                </button>
+
+                <strong id="exerciseNumber"></strong>
+
+                <button id="nextExercise">
+                    Next →
+                </button>
+
+            </div>
+
+            <div class="actions">
+
+                <button id="downloadDrawing">
+                    Download PNG
+                </button>
+
+                <button class="primary"
+                        id="saveDrawing">
+                    Save My Practice
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- TYPING WORKSPACE -->
+
+        <div id="typingWorkspace" hidden>
+
+            <h3>Type the following text</h3>
+
+            <div id="typingTarget"
+                 class="typing-target">
+            </div>
+
+            <textarea id="typingInput"
+                      maxlength="10000"
+                      aria-label="Typing practice"
+                      placeholder="Start typing here...">
+            </textarea>
+
+            <div class="typing-stats">
+
+                <span>
+                    Accuracy:
+                    <strong id="typingAccuracy">0%</strong>
+                </span>
+
+                <span>
+                    Correct characters:
+                    <strong id="correctCharacters">0</strong>
+                </span>
+
+            </div>
+
+            <div class="actions">
+
+                <button id="nextTyping">
+                    Next Exercise
+                </button>
+
+                <button class="primary"
+                        id="saveTyping">
+                    Save Typing Practice
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- MATHEMATICS WORKSPACE -->
+
+        <div id="mathWorkspace" hidden>
+
+            <h3>Solve the problem</h3>
+
+            <div id="mathQuestion"
+                 class="math-question">
+            </div>
+
+            <div id="mathOptions"
+                 class="math-options">
+            </div>
+
+            <p id="mathFeedback"
+               role="status">
+            </p>
+
+            <button id="nextMath"
+                    disabled>
+                Next Problem
+            </button>
+
+            <button class="primary"
+                    id="saveMath">
+                Save Mathematics Practice
+            </button>
+
+        </div>
+
+        <p id="saveStatus"
+           role="status"
+           aria-live="polite">
+        </p>
+
+    </section>
+
+    <!-- SAVED PRACTICE HISTORY -->
+
+    <section class="history">
+
+        <h2>My Practice Collection</h2>
+
+        <p>Explore your previously saved activities.</p>
+
+        <div class="history-grid">
+
+            {% for session in recent_practice %}
+
+            <article>
+
+                <span>📁</span>
+
+                <h3>{{ session.title }}</h3>
+
+                <p>
+                    {{ session.get_practice_type_display }}
+                </p>
+
+                <p>
+                    {{ session.created_at|date:"d M Y" }}
+                </p>
+
+                <button class="open-history"
+                        data-url="{% url 'curriculum:open_practice_session' session.session_id %}">
+                    View Practice
+                </button>
+
+            </article>
+
+            {% empty %}
+
+            <p>
+                Your saved activities will appear here.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <dialog id="historyDialog">
+
+        <h2 id="historyTitle"></h2>
+
+        <img id="historyImage"
+             alt="Previously saved practice"
+             hidden>
+
+        <pre id="historyContent"></pre>
+
+        <button id="closeHistory">
+            Close
+        </button>
+
+    </dialog>
+
+</main>
+
+<footer>
+    MindVerse — Inclusive Learning Lab
+</footer>
+
+</body>
+</html>

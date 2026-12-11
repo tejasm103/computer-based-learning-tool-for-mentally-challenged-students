@@ -1,0 +1,156 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ title }} | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/game_player.css' %}">
+
+    <script defer
+        src="{% static 'js/games/game_data.js' %}">
+    </script>
+
+    <script defer
+        src="{% static 'js/games/game_engine.js' %}">
+    </script>
+</head>
+
+<body data-game="{{ slug }}"
+      data-images="{% static 'assets/images/' %}">
+
+<header>
+    <a href="/learning-games/">← All Games</a>
+
+    <h2>MindVerse</h2>
+
+    <button id="calmButton"
+            aria-pressed="false">
+        Calm Mode
+    </button>
+</header>
+
+<main>
+
+    <section class="hero">
+        <img
+            src="{% static 'assets/images/games/' %}{{ slug }}.jpg"
+            alt="{{ title }}"
+            class="cover">
+
+        <div>
+            <small>LEARNING ADVENTURE</small>
+            <h1>{{ title }}</h1>
+            <p>{{ description }}</p>
+        </div>
+    </section>
+
+    <section class="levels"
+             aria-label="Difficulty level">
+
+        <button data-level="easy"
+                class="level active">
+            Easy
+            <small>10 XP</small>
+        </button>
+
+        <button data-level="medium"
+                class="level">
+            Medium
+            <small>20 XP</small>
+        </button>
+
+        <button data-level="hard"
+                class="level">
+            Hard
+            <small>30 XP</small>
+        </button>
+
+    </section>
+
+    <section class="stats">
+
+        <article>
+            <small>POINTS</small>
+            <h2 id="points">0 XP</h2>
+        </article>
+
+        <article>
+            <small>COMPLETED</small>
+            <h2 id="progress">0 / 10</h2>
+        </article>
+
+        <article>
+            <small>STARS</small>
+            <h2 id="stars">0 ⭐</h2>
+        </article>
+
+    </section>
+
+    <progress id="progressBar"
+              value="0"
+              max="10">
+    </progress>
+
+    <section class="game-panel">
+
+        <small id="roundLabel">
+            QUESTION 1
+        </small>
+
+        <h2 id="question">
+            Ready to learn?
+        </h2>
+
+        <button id="listenButton">
+            🔊 Listen
+        </button>
+
+        <div id="activity"
+             class="activity">
+        </div>
+<div id="gameSecurity" hidden>
+    {% csrf_token %}
+</div>
+
+<p id="saveStatus" role="status" aria-live="polite"></p>
+        <div id="options"
+             class="options">
+        </div>
+
+        <p id="feedback"
+           role="status"
+           aria-live="polite">
+        </p>
+
+        <div class="controls">
+
+            <button id="hintButton">
+                💡 Hint
+            </button>
+
+            <button id="restartButton">
+                ↻ Restart
+            </button>
+
+            <button id="nextButton" disabled>
+                Next →
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    MindVerse — Learn at your own pace.
+</footer>
+
+</body>
+</html>

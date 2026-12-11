@@ -1,0 +1,626 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Results | MindVerse</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/results.css' %}?v=3">
+
+    <script defer
+            src="{% static 'js/results.js' %}?v=3">
+    </script>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="/dashboard/">
+        <span class="brand-icon">📚</span>
+        MindVerse
+    </a>
+
+    <nav>
+        <a href="/student-dashboard/">
+            Dashboard
+        </a>
+
+        <a href="/dashboard/">
+            Bookshelf
+        </a>
+
+        <button id="calmToggle"
+                type="button"
+                aria-pressed="false">
+            Calm Mode
+        </button>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                YOUR LEARNING JOURNEY
+            </span>
+
+            <h1>Every step matters!</h1>
+
+            <p>
+                Explore your achievements,
+                learning progress and completed activities.
+            </p>
+
+            <button id="listenSummary"
+                    class="white-button"
+                    type="button">
+                🔊 Listen to my progress
+            </button>
+
+        </div>
+
+        <div class="hero-trophy"
+             aria-hidden="true">
+            🏆
+        </div>
+
+    </section>
+
+    <!-- MAIN STATISTICS -->
+
+    <section class="stats-grid">
+
+        <article class="stat peach">
+            <span class="stat-icon">⚡</span>
+            <strong id="totalXP">{{ total_xp }}</strong>
+            <span>Total XP</span>
+        </article>
+
+        <article class="stat yellow">
+            <span class="stat-icon">⭐</span>
+            <strong id="totalStars">{{ total_stars }}</strong>
+            <span>Total Stars</span>
+        </article>
+
+        <article class="stat pink">
+            <span class="stat-icon">🎮</span>
+            <strong id="completedGames">
+                {{ completed_games }}
+            </strong>
+            <span>Games Completed</span>
+        </article>
+
+        <article class="stat mint">
+            <span class="stat-icon">📚</span>
+            <strong id="completedLessons">
+                {{ completed_lessons }}
+            </strong>
+            <span>Lessons Completed</span>
+        </article>
+
+        <article class="stat lavender">
+            <span class="stat-icon">💡</span>
+            <strong id="completedQuizzes">
+                {{ completed_quizzes }}
+            </strong>
+            <span>Quizzes Completed</span>
+        </article>
+
+        <article class="stat blue">
+            <span class="stat-icon">📝</span>
+            <strong>
+                {{ submitted_assignments|default:0 }}
+            </strong>
+            <span>Assignments Submitted</span>
+        </article>
+
+    </section>
+
+    <!-- OVERALL PROGRESS -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">
+                    LEARNING PROGRESS
+                </span>
+
+                <h2>My learning journey</h2>
+            </div>
+
+            <strong class="large-percentage">
+                {{ overall_progress }}%
+            </strong>
+
+        </div>
+
+        <progress
+            class="overall-progress"
+            max="100"
+            value="{{ overall_progress }}"
+            aria-label="Overall lesson progress">
+        </progress>
+
+        <p>
+            {{ completed_lessons }} of
+            {{ total_lessons }} lessons completed.
+        </p>
+
+        <a class="primary-button" href="/subjects/">
+            Continue Learning →
+        </a>
+
+    </section>
+
+    <!-- GAME AND QUIZ REWARDS -->
+
+    <section class="two-column">
+
+        <article class="panel">
+
+            <span class="eyebrow">
+                GAME PERFORMANCE
+            </span>
+
+            <h2>🎮 Game rewards</h2>
+
+            <div class="reward-grid">
+
+                <div class="reward peach">
+                    <strong>{{ game_xp }}</strong>
+                    <span>Game XP</span>
+                </div>
+
+                <div class="reward yellow">
+                    <strong>{{ game_stars }}</strong>
+                    <span>Game Stars</span>
+                </div>
+
+                <div class="reward mint">
+                    <strong>{{ unique_games }}/15</strong>
+                    <span>Different Games</span>
+                </div>
+
+                <div class="reward pink">
+                    <strong>{{ total_activities }}</strong>
+                    <span>Activities</span>
+                </div>
+
+            </div>
+
+            <a class="primary-button"
+               href="/learning-games/">
+                Play Games →
+            </a>
+
+        </article>
+
+        <article class="panel">
+
+            <span class="eyebrow">
+                QUIZ PERFORMANCE
+            </span>
+
+            <h2>💡 Quiz rewards</h2>
+
+            <div class="reward-grid">
+
+                <div class="reward lavender">
+                    <strong>{{ quiz_xp }}</strong>
+                    <span>Quiz XP</span>
+                </div>
+
+                <div class="reward yellow">
+                    <strong>{{ quiz_stars }}</strong>
+                    <span>Quiz Stars</span>
+                </div>
+
+                <div class="reward mint">
+                    <strong>{{ completed_quizzes }}</strong>
+                    <span>Completed Quizzes</span>
+                </div>
+
+                <div class="reward blue">
+                    <strong>
+                        {{ quiz_accuracy|default:0 }}%
+                    </strong>
+                    <span>First-attempt Accuracy</span>
+                </div>
+
+            </div>
+
+            <a class="primary-button"
+               href="/quizzes/">
+                Practise Quizzes →
+            </a>
+
+        </article>
+
+    </section>
+
+    <!-- SUBJECT PROGRESS -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    SUBJECT PERFORMANCE
+                </span>
+
+                <h2>📖 My subjects</h2>
+
+            </div>
+
+            <input id="subjectSearch"
+                   type="search"
+                   placeholder="Search subjects..."
+                   aria-label="Search subjects">
+
+        </div>
+
+        <p id="searchStatus" aria-live="polite"></p>
+
+        <div class="subject-grid">
+
+            {% for subject in subject_progress %}
+
+            <article class="subject-card"
+                     data-name="{{ subject.name|lower }}">
+
+                <div class="subject-heading">
+
+                    <span>
+                        {{ subject.icon }}
+                        {{ subject.name }}
+                    </span>
+
+                    <strong>
+                        {{ subject.percentage }}%
+                    </strong>
+
+                </div>
+
+                <progress
+                    max="100"
+                    value="{{ subject.percentage }}"
+                    aria-label="{{ subject.name }} progress">
+                </progress>
+
+                <p>
+                    {{ subject.completed }} of
+                    {{ subject.total }} lessons
+                </p>
+
+            </article>
+
+            {% empty %}
+
+            <p>Start learning to see your progress.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- DIFFICULTY PERFORMANCE -->
+
+    <section class="panel">
+
+        <span class="eyebrow">
+            GAME DIFFICULTY
+        </span>
+
+        <h2>🎯 Learning challenges</h2>
+
+        <div class="difficulty-grid">
+
+            {% for level in difficulty_stats %}
+
+            <article class="difficulty-card">
+
+                <h3>{{ level.name }}</h3>
+
+                <strong>
+                    {{ level.sessions }}
+                </strong>
+
+                <span>Game sessions</span>
+
+                <p>{{ level.points }} XP earned</p>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    ACHIEVEMENT COLLECTION
+                </span>
+
+                <h2>🏅 My achievements</h2>
+
+            </div>
+
+            <span class="pill">
+                {{ achievement_count }} unlocked
+            </span>
+
+        </div>
+
+        <div class="achievement-grid">
+
+            {% for achievement in achievements %}
+
+            <article class="achievement
+                {% if achievement.unlocked %}
+                    unlocked
+                {% else %}
+                    locked
+                {% endif %}">
+
+                <div class="achievement-icon">
+                    {{ achievement.icon }}
+                </div>
+
+                <h3>{{ achievement.title }}</h3>
+
+                <p>
+                    {{ achievement.description }}
+                </p>
+
+                {% if achievement.unlocked %}
+
+                <span class="status success">
+                    ✓ Unlocked
+                </span>
+
+                {% else %}
+
+                <span class="status">
+                    Keep exploring
+                </span>
+
+                {% endif %}
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- PRACTICE STATISTICS -->
+
+    <section class="panel">
+
+        <span class="eyebrow">
+            LEARNING ACTIVITY
+        </span>
+
+        <h2>My practice summary</h2>
+
+        <div class="difficulty-grid">
+
+            <article class="difficulty-card">
+                <span>⏱️ Game Practice</span>
+                <strong>{{ total_minutes }}</strong>
+                <span>Minutes</span>
+            </article>
+
+            <article class="difficulty-card">
+                <span>💡 Hints Used</span>
+                <strong>{{ total_hints }}</strong>
+                <span>Learning support</span>
+            </article>
+
+            <article class="difficulty-card">
+                <span>🔄 Retry Attempts</span>
+                <strong>{{ total_incorrect }}</strong>
+                <span>Opportunities to learn</span>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- QUIZ HISTORY -->
+
+    <section class="panel">
+
+        <span class="eyebrow">
+            SAVED QUIZ RESULTS
+        </span>
+
+        <h2>📝 Recent quizzes</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Quiz</th>
+                        <th>Score</th>
+                        <th>Accuracy</th>
+                        <th>Stars</th>
+                        <th>XP</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for result in recent_quizzes %}
+
+                    <tr>
+
+                        <td>{{ result.quiz.title }}</td>
+
+                        <td>
+                            {{ result.correct_answers }}/
+                            {{ result.total_questions }}
+                        </td>
+
+                        <td>{{ result.percentage }}%</td>
+
+                        <td>⭐ {{ result.stars }}</td>
+
+                        <td>{{ result.xp }}</td>
+
+                        <td>
+                            {{ result.created_at|date:"d M Y" }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">
+                            Complete your first quiz
+                            to see your results.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- GAME HISTORY -->
+
+    <section class="panel">
+
+        <span class="eyebrow">
+            SAVED GAME RESULTS
+        </span>
+
+        <h2>🎮 Recent games</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Game</th>
+                        <th>Level</th>
+                        <th>Activities</th>
+                        <th>Stars</th>
+                        <th>XP</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for result in recent_results %}
+
+                    <tr>
+
+                        <td>{{ result.game_title }}</td>
+
+                        <td>{{ result.level|title }}</td>
+
+                        <td>
+                            {{ result.completed_activities }}/
+                            {{ result.total_activities }}
+                        </td>
+
+                        <td>⭐ {{ result.stars }}</td>
+
+                        <td>{{ result.points }}</td>
+
+                        <td>
+                            {{ result.created_at|date:"d M Y" }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">
+                            Your completed games will
+                            appear here.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <section class="finish-panel">
+
+        <h2>Keep learning at your own pace.</h2>
+
+        <p>
+            Every lesson and every activity is
+            an opportunity to learn something new.
+        </p>
+
+        <a href="/dashboard/"
+           class="primary-button">
+            Return to Bookshelf
+        </a>
+
+        <button id="printResults"
+                class="secondary-button"
+                type="button">
+            Print My Progress
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    MindVerse — Inclusive Learning Lab
+</footer>
+
+</body>
+</html>

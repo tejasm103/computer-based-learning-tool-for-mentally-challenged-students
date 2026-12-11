@@ -1,0 +1,740 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MindVerse | Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/student_dashboard.css' %}?v=5">
+
+</head>
+
+<body>
+
+<!-- ==========================
+     SIDEBAR
+=========================== -->
+
+<aside class="sidebar">
+
+    <a href="/dashboard/" class="brand">
+
+        <span class="logo">M</span>
+
+        <span>
+            MindVerse
+            <small>Inclusive Learning Lab</small>
+        </span>
+
+    </a>
+
+    <p class="menu-label">LEARNING SPACE</p>
+
+    <nav>
+
+        <a class="active" href="/student-dashboard/">
+            🏠 Dashboard
+        </a>
+
+        <a href="/dashboard/">
+            📚 Animated Bookshelf
+        </a>
+
+        <a href="/subjects/">
+            📖 Subjects and Lessons
+        </a>
+
+        <a href="#real-world">
+            🌍 Learn for Life
+        </a>
+
+        <a href="#recent">
+            📝 Continue Learning
+        </a>
+
+        <a href="#games">
+            🎮 Learning Games
+        </a>
+
+        <a href="#progress">
+            📊 My Progress
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <p>Learn at your own pace.</p>
+
+        <button id="calmToggle"
+                type="button"
+                aria-pressed="false">
+
+            🌿 Calm Mode
+
+        </button>
+
+        <button id="fontToggle"
+                type="button"
+                aria-pressed="false">
+
+            Aa Large Text
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- ==========================
+     MAIN DASHBOARD
+=========================== -->
+
+<main class="main-content">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div>
+
+            <small>YOUR LEARNING SPACE</small>
+
+            <h2>Student Dashboard</h2>
+
+        </div>
+
+        <div class="profile">
+
+            <span class="avatar">
+                {{ request.user.username|first|upper }}
+            </span>
+
+            <span>
+                {{ request.user.username }}
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- WELCOME BANNER -->
+
+    <section class="hero soft-card">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                EXPLORE · LEARN · GROW
+            </span>
+
+            <h1>
+                Welcome, {{ request.user.username }}!
+            </h1>
+
+            <p>
+                Discover new lessons, practice your skills
+                and enjoy learning at your own pace.
+            </p>
+
+            <a class="primary-button" href="/subjects/">
+                Start Learning →
+            </a>
+
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+
+            <div class="decorative-book book-one">
+                ABC
+            </div>
+
+            <div class="decorative-book book-two">
+                123
+            </div>
+
+            <div class="decorative-book book-three">
+                ✦
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+         REAL-WORLD LEARNING
+    =========================== -->
+
+    <section id="real-world"
+             class="real-world-section">
+
+        <div class="world-heading">
+
+            <span>LEARNING BEYOND BOOKS</span>
+
+            <h2>🌍 Learn for Life</h2>
+
+            <p>
+                Learn useful everyday skills through
+                reading, pictures and practical activities.
+            </p>
+
+        </div>
+
+        <div class="world-grid">
+
+            <!-- SHOPPING -->
+
+            <a class="world-card"
+               href="/subjects/money-management/">
+
+                <span class="world-icon">🛒</span>
+
+                <h3>Shopping and Money</h3>
+
+                <p>
+                    Recognize money, understand prices
+                    and learn everyday shopping skills.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- PERSONAL HYGIENE -->
+
+            <a class="world-card"
+               href="/subjects/personal-hygiene/">
+
+                <span class="world-icon">🪥</span>
+
+                <h3>Personal Hygiene</h3>
+
+                <p>
+                    Learn brushing, handwashing,
+                    bathing and cleanliness.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- ROAD SAFETY -->
+
+            <a class="world-card"
+               href="/subjects/road-safety/">
+
+                <span class="world-icon">🚦</span>
+
+                <h3>Road Safety</h3>
+
+                <p>
+                    Understand traffic signals,
+                    road signs and safe pedestrian behaviour.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- TRANSPORTATION -->
+
+            <a class="world-card"
+               href="/subjects/community-awareness/">
+
+                <span class="world-icon">🚌</span>
+
+                <h3>Transportation</h3>
+
+                <p>
+                    Recognize buses, trains,
+                    bus stops and community services.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- DAILY ROUTINES -->
+
+            <a class="world-card"
+               href="/subjects/daily-routines/">
+
+                <span class="world-icon">🏠</span>
+
+                <h3>Daily Activities</h3>
+
+                <p>
+                    Learn morning routines,
+                    dressing and organizing belongings.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- TIME MANAGEMENT -->
+
+            <a class="world-card"
+               href="/subjects/time-management/">
+
+                <span class="world-icon">🕒</span>
+
+                <h3>Time Management</h3>
+
+                <p>
+                    Understand clocks, days,
+                    calendars and daily schedules.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- FOOD AND NUTRITION -->
+
+            <a class="world-card"
+               href="/subjects/food-and-nutrition/">
+
+                <span class="world-icon">🥗</span>
+
+                <h3>Healthy Food</h3>
+
+                <p>
+                    Recognize fruits, vegetables
+                    and nutritious everyday foods.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- EMOTIONAL LEARNING -->
+
+            <a class="world-card"
+               href="/subjects/emotion-recognition/">
+
+                <span class="world-icon">😊</span>
+
+                <h3>Understanding Emotions</h3>
+
+                <p>
+                    Recognize feelings and learn
+                    to communicate emotions.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- SOCIAL SKILLS -->
+
+            <a class="world-card"
+               href="/subjects/social-manners/">
+
+                <span class="world-icon">🤝</span>
+
+                <h3>Social Skills</h3>
+
+                <p>
+                    Learn greetings, communication,
+                    manners and cooperation.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- INDEPENDENT LIVING -->
+
+            <a class="world-card"
+               href="/subjects/independent-living/">
+
+                <span class="world-icon">🎒</span>
+
+                <h3>Independent Living</h3>
+
+                <p>
+                    Practise organizing belongings
+                    and useful everyday responsibilities.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- HOUSEHOLD SKILLS -->
+
+            <a class="world-card"
+               href="/subjects/household-skills/">
+
+                <span class="world-icon">🧹</span>
+
+                <h3>Household Skills</h3>
+
+                <p>
+                    Learn to organize rooms,
+                    sort belongings and maintain cleanliness.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+
+            <!-- PERSONAL SAFETY -->
+
+            <a class="world-card"
+               href="/subjects/personal-safety/">
+
+                <span class="world-icon">🛡️</span>
+
+                <h3>Personal Safety</h3>
+
+                <p>
+                    Recognize trusted adults,
+                    personal boundaries and asking for help.
+                </p>
+
+                <span class="world-action">
+                    Start Learning →
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+         LEARNING STATISTICS
+    =========================== -->
+
+    <section class="stats-grid">
+
+        <article class="soft-card stat">
+
+            <span class="stat-icon">📚</span>
+
+            <strong>{{ subject_count }}</strong>
+
+            <p>Learning Subjects</p>
+
+        </article>
+
+        <article class="soft-card stat">
+
+            <span class="stat-icon">📖</span>
+
+            <strong>{{ lesson_count }}</strong>
+
+            <p>Available Lessons</p>
+
+        </article>
+
+        <article class="soft-card stat">
+
+            <span class="stat-icon">🏆</span>
+
+            <strong>{{ completed_count }}</strong>
+
+            <p>Completed Lessons</p>
+
+        </article>
+
+        <article class="soft-card stat">
+
+            <span class="stat-icon">📊</span>
+
+            <strong>{{ progress_percentage }}%</strong>
+
+            <p>Overall Progress</p>
+
+        </article>
+
+    </section>
+
+
+    <!-- ==========================
+         CONTINUE LEARNING
+    =========================== -->
+
+    <section id="recent">
+
+        <div class="section-heading">
+
+            <h2>Continue Learning</h2>
+
+            <a href="/subjects/">
+                View subjects →
+            </a>
+
+        </div>
+
+        <div class="learning-grid">
+
+            {% for item in recent_lessons %}
+
+            <a class="soft-card lesson-card"
+               href="{% url 'curriculum:lesson_detail' item.lesson.chapter.subject.slug item.lesson.chapter.slug item.lesson.slug %}">
+
+                {% if item.lesson.thumbnail %}
+
+                <img src="{% static item.lesson.thumbnail %}"
+                     alt="{{ item.lesson.title }}"
+                     loading="lazy">
+
+                {% else %}
+
+                <div class="lesson-placeholder">
+                    📖
+                </div>
+
+                {% endif %}
+
+                <small>
+                    {{ item.lesson.chapter.subject.name }}
+                </small>
+
+                <h3>{{ item.lesson.title }}</h3>
+
+                <progress
+                    value="{{ item.progress_percentage }}"
+                    max="100"
+                    aria-label="Lesson progress">
+                </progress>
+
+                <span>
+                    {{ item.progress_percentage }}% completed
+                </span>
+
+            </a>
+
+            {% empty %}
+
+            <article class="soft-card empty-state">
+
+                <span>📖</span>
+
+                <h3>Your learning journey starts here</h3>
+
+                <p>Choose a subject to begin.</p>
+
+                <a class="primary-button"
+                   href="/subjects/">
+
+                    Explore Subjects
+
+                </a>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+         FEATURED SUBJECTS
+    =========================== -->
+
+    <section id="subjects">
+
+        <div class="section-heading">
+
+            <h2>Explore Subjects</h2>
+
+            <a href="/subjects/">
+                View all →
+            </a>
+
+        </div>
+
+        <div class="subject-grid">
+
+            {% for subject in featured_subjects %}
+
+            <a class="soft-card subject-card"
+               href="{% url 'curriculum:subject_detail' subject.slug %}">
+
+                {% if subject.image %}
+
+                <img src="{% static subject.image %}"
+                     alt="{{ subject.name }}"
+                     loading="lazy">
+
+                {% else %}
+
+                <div class="lesson-placeholder">
+
+                    {{ subject.icon }}
+
+                </div>
+
+                {% endif %}
+
+                <h3>{{ subject.name }}</h3>
+
+                <span>Explore Subject →</span>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+         PLAY AND PRACTICE
+    =========================== -->
+
+    <section id="games">
+
+        <div class="section-heading">
+
+            <h2>Play and Practice</h2>
+
+        </div>
+
+        <div class="game-grid">
+
+            <a class="soft-card game-card"
+               href="/subjects/mathematics/">
+
+                <span>🔢</span>
+
+                <h3>Mathematics Lab</h3>
+
+                <p>Numbers and calculations</p>
+
+            </a>
+
+            <a class="soft-card game-card"
+               href="/subjects/colours/">
+
+                <span>🎨</span>
+
+                <h3>Colour Learning</h3>
+
+                <p>Explore different colours</p>
+
+            </a>
+
+            <a class="soft-card game-card"
+               href="/subjects/animals/">
+
+                <span>🐘</span>
+
+                <h3>Animal Learning</h3>
+
+                <p>Discover the animal world</p>
+
+            </a>
+
+            <a class="soft-card game-card"
+               href="/subjects/fruits/">
+
+                <span>🍎</span>
+
+                <h3>Fruit Learning</h3>
+
+                <p>Recognise everyday fruits</p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+         LEARNING PROGRESS
+    =========================== -->
+
+    <section id="progress"
+             class="soft-card progress-panel">
+
+        <h2>Your Learning Journey</h2>
+
+        <p>
+            {{ completed_count }} of {{ lesson_count }}
+            lessons completed.
+        </p>
+
+        <progress
+            value="{{ progress_percentage }}"
+            max="100"
+            aria-label="Overall learning progress">
+        </progress>
+
+        <strong>{{ progress_percentage }}%</strong>
+
+        <p>Every lesson is a step forward.</p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        MindVerse · Inclusive Learning Lab
+
+    </footer>
+
+</main>
+
+
+<script defer
+        src="{% static 'js/student_dashboard.js' %}?v=5">
+</script>
+
+</body>
+</html>
